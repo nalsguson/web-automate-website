@@ -314,18 +314,18 @@ export const DEMO_CSS = `
 .demo-slot .pb-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .demo-slot .pb-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,10,46,.95) 0%,rgba(15,10,46,.22) 58%,transparent)}
 .demo-slot .pb-hero-in{position:absolute;left:13px;right:13px;bottom:12px;z-index:2;color:#fff}
-.demo-slot .pb-hero-in .loc{color:#f9a8d4;font-size:9px;font-weight:900;letter-spacing:.14em}
-.demo-slot .pb-hero-in h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:34px;line-height:.92;letter-spacing:.02em;margin:5px 0 6px}
+.demo-slot .pb-hero-in .loc{color:#f9a8d4;font-size:8.5px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.demo-slot .pb-hero-in h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:26px;line-height:.95;letter-spacing:.02em;margin:4px 0 5px}
 .demo-slot .pb-hero-in h3 span{color:#f472b6}
-.demo-slot .pb-hero-in p{margin:0;font-size:11.5px;line-height:1.45;color:#e0e7ff;max-width:255px}
+.demo-slot .pb-hero-in p{margin:0;font-size:11px;line-height:1.4;color:#e0e7ff;max-width:255px}
 .demo-slot .pb-fleet{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:10px 12px 0;flex:none}
-.demo-slot .pb-fleet div{background:#1e1b4b;border:1px solid #3730a3;border-radius:11px;padding:9px 6px;text-align:center;color:#fff}
+.demo-slot .pb-fleet div{background:#1e1b4b;border:1px solid #3730a3;border-radius:11px;padding:6px 6px;text-align:center;color:#fff}
 .demo-slot .pb-fleet b{font-family:"Bebas Neue",sans-serif;font-size:17px;color:#f472b6;display:block;letter-spacing:.04em;line-height:1}
 .demo-slot .pb-fleet span{font-size:9px;font-weight:700;color:#c7d2fe;line-height:1.3;display:block;margin-top:2px}
 .demo-slot .pb-sec{padding:10px 12px 0;flex:none}
 .demo-slot .pb-sec b{font-family:Sora,sans-serif;font-size:13.5px;color:#fff}
 .demo-slot .pb-occ{margin-top:7px;display:grid;gap:6px}
-.demo-slot .pb-occ div{background:#171038;border:1px solid #312e81;border-radius:11px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center}
+.demo-slot .pb-occ div{background:#171038;border:1px solid #312e81;border-radius:11px;padding:6px 11px;display:flex;justify-content:space-between;align-items:center}
 .demo-slot .pb-occ b{font-size:12.5px;color:#fff;display:block}
 .demo-slot .pb-occ small{font-size:10.5px;color:#a5b4fc;font-weight:600}
 .demo-slot .pb-occ span{font-size:11px;font-weight:800;color:#f472b6;white-space:nowrap}
