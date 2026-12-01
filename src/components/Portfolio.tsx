@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DEMO_IMAGES } from "@/lib/portfolio-images";
+import { DESKTOP_IMAGES } from "@/lib/portfolio-desktop-images";
 import { DEMO_CSS } from "@/lib/portfolio-demo-css";
 
 // Ten display-only demo sites, copied verbatim from the Web Automate Demo
@@ -191,6 +192,16 @@ const DEMOS = [DemoPlumbing, DemoHvac, DemoRoof, DemoLawn, DemoDental, DemoSteak
 
 export default function Portfolio() {
   const [index, setIndex] = useState(0);
+  // Desktop View tab: same Rolodex setup, screenshots of the first ten
+  // desktop demos copied from the demo portfolio (1440x900 each), shown in
+  // the same browser-frame cards as the demo website. iPhone stays the
+  // default view; the desktop tab is added alongside it, nothing else moves.
+  const [view, setView] = useState<"iphone" | "desktop">("iphone");
+  const [desktopIndex, setDesktopIndex] = useState(0);
+  const desktopTrackRef = useRef<HTMLDivElement>(null);
+  const desktopSlotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const desktopAnimatingRef = useRef(false);
+  const desktopAnimTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   // While a dot/arrow jump is animating, ignore scroll events: the track can
   // only scroll as far as its max, so for the last cards the nearest-to-center
@@ -236,9 +247,11 @@ export default function Portfolio() {
     );
     animatingRef.current = true;
     if (animTimerRef.current) clearTimeout(animTimerRef.current);
-    animTimerRef.current = setTimeout(() => {
+    const clearGuard = () => {
       animatingRef.current = false;
-    }, 700);
+    };
+    track.addEventListener("scrollend", clearGuard, { once: true });
+    animTimerRef.current = setTimeout(clearGuard, 1500);
     track.scrollTo({ left: target, behavior: "smooth" });
   }
 
@@ -259,6 +272,46 @@ export default function Portfolio() {
     if (best !== index) setIndex(best);
   }
 
+  function goToDesktop(i: number) {
+    const next = (i + DEMOS.length) % DEMOS.length;
+    setDesktopIndex(next);
+    const track = desktopTrackRef.current;
+    const slot = track?.querySelectorAll<HTMLElement>("[data-slot]")[next];
+    if (!track || !slot) return;
+    const target = Math.max(
+      0,
+      Math.min(
+        slot.offsetLeft - (track.clientWidth - slot.clientWidth) / 2,
+        track.scrollWidth - track.clientWidth
+      )
+    );
+    desktopAnimatingRef.current = true;
+    if (desktopAnimTimerRef.current) clearTimeout(desktopAnimTimerRef.current);
+    const clearDesktopGuard = () => {
+      desktopAnimatingRef.current = false;
+    };
+    track.addEventListener("scrollend", clearDesktopGuard, { once: true });
+    desktopAnimTimerRef.current = setTimeout(clearDesktopGuard, 1500);
+    track.scrollTo({ left: target, behavior: "smooth" });
+  }
+
+  function handleDesktopScroll(e: React.UIEvent<HTMLDivElement>) {
+    if (desktopAnimatingRef.current) return;
+    const el = e.currentTarget;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    const slots = el.querySelectorAll<HTMLElement>("[data-slot]");
+    let best = 0;
+    let bestDist = Infinity;
+    slots.forEach((slot, i) => {
+      const dist = Math.abs(slot.offsetLeft + slot.clientWidth / 2 - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    if (best !== desktopIndex) setDesktopIndex(best);
+  }
+
   return (
     <div>
       <style>{DEMO_CSS}</style>
@@ -267,7 +320,41 @@ export default function Portfolio() {
 .portfolio-track::-webkit-scrollbar{height:6px}
 .portfolio-track::-webkit-scrollbar-thumb{background:#334155;border-radius:99px}
 .portfolio-track::-webkit-scrollbar-track{background:transparent}`}</style>
+      {/* iPhone / Desktop toggle: exact copy of the demo website's tabs */}
+      <div className="mb-8 flex justify-center">
+        <div className="inline-flex gap-1 rounded-full border border-slate-700 bg-slate-800/60 p-1">
+          <button
+            onClick={() => {
+              setView("iphone");
+              setIndex(0);
+            }}
+            className={`rounded-full px-5 py-2 text-sm font-bold ${
+              view === "iphone"
+                ? "bg-gradient-to-r from-brand-blue to-brand-green text-white"
+                : "text-slate-300 hover:text-white"
+            }`}
+          >
+            📱 iPhone View
+          </button>
+          <button
+            onClick={() => {
+              setView("desktop");
+              setDesktopIndex(0);
+            }}
+            className={`rounded-full px-5 py-2 text-sm font-bold ${
+              view === "desktop"
+                ? "bg-gradient-to-r from-brand-blue to-brand-green text-white"
+                : "text-slate-300 hover:text-white"
+            }`}
+          >
+            🖥️ Desktop View
+          </button>
+        </div>
+      </div>
+      {view === "iphone" ? (
+      <>
       <div
+        key="iphone-track"
         ref={trackRef}
         className="portfolio-track flex snap-x snap-proximity gap-5 overflow-x-auto pb-2"
         onScroll={handleScroll}
@@ -349,6 +436,84 @@ export default function Portfolio() {
           {index + 1} / {DEMOS.length}
         </span>
       </div>
+      </>
+      ) : (
+      <>
+      {/* Desktop View: screenshot cards in the demo website's browser frames */}
+      <div
+        key="desktop-track"
+        ref={desktopTrackRef}
+        className="portfolio-track flex snap-x snap-proximity gap-5 overflow-x-auto pb-2"
+        onScroll={handleDesktopScroll}
+      >
+        {DESKTOP_IMAGES.map((shot, i) => (
+          <div
+            key={SLOT_NAMES[i]}
+            data-slot
+            ref={(el) => {
+              desktopSlotRefs.current[i] = el;
+            }}
+            className="w-[min(680px,86vw)] shrink-0 snap-center"
+          >
+            <article
+              aria-label={`${SLOT_NAMES[i]} — desktop demo website preview`}
+              className="relative w-full overflow-hidden rounded-[20px] border border-slate-700 bg-[#0b1220] shadow-xl shadow-black/40"
+            >
+              <div className="flex h-9 items-center gap-2 border-b border-slate-700/70 bg-slate-900 px-4">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#f87171]/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#facc15]/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e]/80" />
+                <span className="mx-auto h-5 w-1/2 max-w-xs rounded-full bg-slate-800" />
+                <span className="w-12" />
+              </div>
+              <div className="relative w-full overflow-hidden bg-white" style={{ aspectRatio: "16 / 10" }}>
+                <img
+                  src={shot}
+                  alt={`${SLOT_NAMES[i]} — desktop demo screenshot`}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+            </article>
+            <p className="mt-2.5 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
+              Demo only
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 flex items-center justify-center gap-4">
+        <button
+          onClick={() => goToDesktop(desktopIndex - 1)}
+          aria-label="Previous project"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-lg hover:border-brand-teal hover:text-white"
+        >
+          ←
+        </button>
+        <div className="flex gap-2">
+          {DEMOS.map((_, i) => (
+            <button
+              key={SLOT_NAMES[i]}
+              onClick={() => goToDesktop(i)}
+              aria-label={`Go to project ${i + 1}`}
+              className={`h-2.5 rounded-full transition-all ${
+                i === desktopIndex ? "w-7 bg-gradient-to-r from-brand-blue to-brand-green" : "w-2.5 bg-slate-600"
+              }`}
+            />
+          ))}
+        </div>
+        <button
+          onClick={() => goToDesktop(desktopIndex + 1)}
+          aria-label="Next project"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-lg hover:border-brand-teal hover:text-white"
+        >
+          →
+        </button>
+        <span className="ml-2 text-sm text-slate-400">
+          {desktopIndex + 1} / {DEMOS.length}
+        </span>
+      </div>
+      </>
+      )}
     </div>
   );
 }
