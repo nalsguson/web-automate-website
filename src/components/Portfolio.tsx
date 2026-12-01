@@ -6,21 +6,24 @@ import { DEMO_CSS } from "@/lib/portfolio-demo-css";
 
 // Ten display-only demo sites, copied verbatim from the Web Automate Demo
 // Portfolio preview. They are view-only: pointer-events none, no forms,
-// no chat, no interaction inside them. Each slot keeps the existing 9:16
-// iPhone-frame format, sizing, and swipe/arrows/dots behavior.
-const DESIGN_WIDTH = 540;
+// no chat, no interaction inside them. Each slot is an exact copy of the
+// artifact's iPhone view: 360x640 stage scaled to the 270x480 slot, same
+// CSS, same hero photos, same per-card label. Swipe/arrows/dots behavior
+// is the live site's own.
+const DESIGN_WIDTH = 360;
 
-const SLOT_BACKGROUNDS = [
-  "#ffffff",
-  "#fff7ed",
-  "#f8fafc",
-  "#fefce8",
-  "linear-gradient(180deg,#f5f3ff 0%,#ecfdf5 100%)",
-  "#0c0a09",
-  "#f7fee7",
-  "#fff7f7",
-  "#0f0a2e",
-  "#09090b",
+// Per-card captions, exactly as the demo portfolio artifact labels them.
+const SLOT_LABELS: [string, string][] = [
+  ["01 — Plumbing", "Electric Blue"],
+  ["02 — Heating & Air", "Warm Orange"],
+  ["03 — Roofing", "Charcoal + Red"],
+  ["04 — Landscaping", "Earthy Green"],
+  ["05 — Dental Clinic", "Teal + Lavender"],
+  ["06 — Steakhouse", "Black + Gold"],
+  ["07 — Tree Service", "Forest + Safety Orange"],
+  ["08 — Dog Walking", "Coral + Teal"],
+  ["09 — Party Bus", "Neon Pink + Indigo"],
+  ["10 — Limo Service", "Black + Champagne"],
 ];
 
 const SLOT_NAMES = [
@@ -70,7 +73,7 @@ function DemoRoof() {
   return (
       <div aria-hidden="true" className="mini m-roof display-only">
       <div className="r-util">⚠ STORM DAMAGE? FREE INSPECTION + PHOTO REPORT — THIS WEEK</div>
-      <div className="r-nav"><div className="r-logo"><b>APEX <i>ROOF</i> CO.</b><span>ORLAND PARK • EST. DEMO</span></div><div className="r-links"><b>Home</b><span>Roofing</span><span>Gallery</span></div><div className="r-phone">☎ Call</div></div>
+      <div className="r-nav"><div className="r-logo"><b>APEX <i>ROOF</i> CO.</b><span>ORLAND PARK • EST. DEMO</span></div><div className="r-links"><b>Home</b><span>Roofing</span><span>Gallery</span></div><div className="r-call">☎ Call</div></div>
       <div className="r-hazard"></div>
       <div className="r-hero"><img alt="Roofers installing new shingles on a large house" src={DEMO_IMAGES[2]}/><div className="r-hero-in"><div className="loc">ORLAND PARK, IL — ROOFING &amp; EXTERIORS</div><h3>A ROOF YOU NEVER HAVE TO WORRY ABOUT.</h3><p>Replacement, storm repair &amp; gutters — with proof photos on every job.</p></div></div>
       <div className="r-form"><b>Get My Free Inspection</b><span>No pressure. Photo report within 24 hours.</span><div className="r-fields"><i>Your name</i><i>Phone number</i><em>Book →</em></div></div>
@@ -196,8 +199,8 @@ export default function Portfolio() {
   const animatingRef = useRef(false);
   const animTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // The demo sites are designed at 540px wide (960px tall, exact 9:16); scale them to the slot width.
-  const [slotWidth, setSlotWidth] = useState(240);
+  // The demo sites are designed at 360px wide (640px tall, exact 9:16); scale them to the slot width.
+  const [slotWidth, setSlotWidth] = useState(270);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   useEffect(() => {
     function measure() {
@@ -276,15 +279,16 @@ export default function Portfolio() {
             ref={(el) => {
               slotRefs.current[i] = el;
             }}
-            className="w-[240px] shrink-0 snap-center sm:w-[270px]"
+            className="w-[270px] shrink-0 snap-center"
           >
             <article
-              className="relative w-full overflow-hidden rounded-[28px] border border-slate-700 shadow-xl shadow-black/40"
-              style={{ aspectRatio: "9 / 16", background: SLOT_BACKGROUNDS[i] }}
+              className={`relative w-full overflow-hidden rounded-[24px] border ${
+                i === index
+                  ? "border-[#38bdf8] shadow-[0_0_0_1px_#38bdf8,0_18px_36px_rgba(0,0,0,0.4)]"
+                  : "border-white/[0.16] shadow-[0_18px_36px_rgba(0,0,0,0.4)]"
+              }`}
+              style={{ aspectRatio: "9 / 16", background: "#000" }}
             >
-              {/* phone notch + home bar */}
-              <div className="absolute left-1/2 top-2.5 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-black/90" />
-              <div className="absolute bottom-2 left-1/2 z-10 h-1.5 w-24 -translate-x-1/2 rounded-full bg-slate-600/80" />
               {/* display-only demo site, scaled to the slot width */}
               <div
                 className="demo-slot absolute inset-0 overflow-hidden"
@@ -302,9 +306,14 @@ export default function Portfolio() {
                 </div>
               </div>
             </article>
-            <p className="mt-2.5 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
-              Demo only
-            </p>
+            <div className="flex items-baseline justify-between gap-2 px-1 pt-2.5">
+              <b className="whitespace-nowrap font-['Sora',sans-serif] text-[12.5px] text-slate-100">
+                {SLOT_LABELS[i][0]}
+              </b>
+              <span className="text-right text-[9.5px] font-extrabold uppercase tracking-[0.08em] text-slate-400">
+                {SLOT_LABELS[i][1]}
+              </span>
+            </div>
           </div>
         ))}
       </div>
