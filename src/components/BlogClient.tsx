@@ -1,31 +1,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { BLOG_POSTS, readTimeMinutes, type BlogPost } from "@/lib/blog-posts";
-import { FREE_DEMO_HREF } from "@/lib/site";
 
+// Blog cards + reading modal — copied from the demo artifact's BlogPage.
+// NOTE: the hero images here are regenerations, not the demo's exact
+// JPGs — the demo's JPGs live only in artifact storage and cannot be
+// copied by this repo; the user has authorized a screenshot capture
+// (parent browser) to replace them with the exact images.
 function PostBody({ post }: { post: BlogPost }) {
   return (
-    <div className="mt-6 space-y-5 leading-relaxed text-slate-300">
+    <div className="mt-6 space-y-5">
       {post.body.map((b, i) => {
         if (b.type === "h2") {
           return (
-            <h2 key={i} className="pt-2 text-2xl font-bold text-white">
+            <h4 key={i} className="font-display pt-3 text-xl font-extrabold leading-snug text-white">
               {b.text}
-            </h2>
+            </h4>
           );
         }
         if (b.type === "ul") {
           return (
-            <ul key={i} className="list-disc space-y-2 pl-6">
-              {b.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <p key={i} className="whitespace-pre-wrap text-base leading-relaxed text-slate-300">
+              {b.items.join("\n")}
+            </p>
           );
         }
-        return <p key={i}>{b.text}</p>;
+        return (
+          <p key={i} className="whitespace-pre-wrap text-base leading-relaxed text-slate-300">
+            {b.text}
+          </p>
+        );
       })}
     </div>
   );
@@ -49,16 +54,16 @@ export default function BlogClient() {
 
   return (
     <div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {BLOG_POSTS.map((post) => (
           <article
             key={post.id}
-            className="card-glow overflow-hidden rounded-3xl border border-slate-800 bg-navy-850"
+            className="card-glow flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1526]"
           >
             <button
               onClick={() => setOpenPost(post)}
-              className="block w-full text-left"
-              aria-label={`Read: ${post.title}`}
+              className="block w-full"
+              aria-label={`Read post: ${post.title}`}
             >
               <img
                 src={post.image}
@@ -66,48 +71,60 @@ export default function BlogClient() {
                 width={2048}
                 height={1152}
                 loading="lazy"
-                className="aspect-[16/9] w-full object-cover"
+                className="aspect-video w-full object-cover"
               />
-              <div className="p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
-                  {post.date} · {readTimeMinutes(post)} min read
-                </p>
-                <h2 className="mt-2 text-xl font-bold leading-snug text-white">
-                  {post.title}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                  {post.excerpt}
-                </p>
-                <p className="mt-4 text-sm font-bold text-brand-teal">Read more →</p>
-              </div>
             </button>
+            <div className="flex flex-1 flex-col p-6">
+              <p className="flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <time dateTime="2026-12-02">{post.date}</time>
+                <span aria-hidden="true">·</span>
+                <span>{readTimeMinutes(post)} min read</span>
+              </p>
+              <h3 className="mt-2 text-lg font-bold leading-snug text-white">
+                <button
+                  onClick={() => setOpenPost(post)}
+                  className="text-left transition-colors hover:text-teal-200"
+                >
+                  {post.title}
+                </button>
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
+                {post.excerpt}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => setOpenPost(post)}
+                  className="text-sm font-bold text-teal-300 underline-offset-4 hover:underline"
+                >
+                  Read post →
+                </button>
+              </div>
+            </div>
           </article>
         ))}
       </div>
 
       {openPost && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"
-          onClick={() => setOpenPost(null)}
-        >
+        <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-6">
+          <button
+            aria-label="Close article"
+            className="absolute inset-0 h-full w-full cursor-default bg-black/70 backdrop-blur-sm"
+            onClick={() => setOpenPost(null)}
+          />
           <div
-            className="my-8 w-full max-w-3xl overflow-hidden rounded-3xl border border-slate-700 bg-navy-900 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#0d1526] shadow-2xl shadow-black/60 sm:rounded-3xl"
             role="dialog"
             aria-modal="true"
             aria-label={openPost.title}
           >
-            <img
-              src={openPost.image}
-              alt={openPost.imageAlt}
-              width={2048}
-              height={1152}
-              className="aspect-[16/9] w-full object-cover"
-            />
-            <div className="p-6 sm:p-8">
+            <div className="h-1.5 w-full shrink-0 bg-gradient-to-r from-[#2e6bff] via-[#14b8a6] to-[#22c55e]" aria-hidden="true" />
+            <div className="overflow-y-auto p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
-                  {openPost.date} · {readTimeMinutes(openPost)} min read
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <time dateTime="2026-12-02">{openPost.date}</time>
+                  {" · "}
+                  {readTimeMinutes(openPost)} min read
+                  {" · Web Automate"}
                 </p>
                 <button
                   onClick={() => setOpenPost(null)}
@@ -117,21 +134,22 @@ export default function BlogClient() {
                   ✕
                 </button>
               </div>
-              <h2 className="mt-3 text-3xl font-extrabold leading-tight text-white">
+              <h3 className="font-display mt-3 text-3xl font-extrabold leading-tight text-white">
                 {openPost.title}
-              </h2>
+              </h3>
+              <p className="mt-3 text-base font-medium leading-relaxed text-slate-400">
+                {openPost.excerpt}
+              </p>
+              <figure className="mt-6">
+                <img
+                  src={openPost.image}
+                  alt={openPost.imageAlt}
+                  width={2048}
+                  height={1152}
+                  className="aspect-video w-full rounded-2xl border border-white/10 object-cover"
+                />
+              </figure>
               <PostBody post={openPost} />
-              <div className="mt-8 rounded-2xl border border-slate-700 bg-navy-850 p-5 text-center">
-                <p className="font-bold text-white">
-                  Want a website that does this for your business?
-                </p>
-                <Link
-                  href={FREE_DEMO_HREF}
-                  className="mt-3 inline-block rounded-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green px-6 py-2.5 text-sm font-bold text-white"
-                >
-                  Request a Free Demo →
-                </Link>
-              </div>
             </div>
           </div>
         </div>

@@ -19,7 +19,7 @@ export default function Footer() {
           {"  ·  "}
           <a href={`mailto:${CONTACT.email}`} className="hover:text-white">{CONTACT.email}</a>
           {"  ·  "}
-          <a href={CONTACT.websiteUrl} className="hover:text-white">{CONTACT.website}</a>
+          {CONTACT.website}
           {"  ·  Frankfort, IL"}
         </p>
         <Link
@@ -28,7 +28,7 @@ export default function Footer() {
         >
           Free Demo
         </Link>
-        <nav className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-slate-400" aria-label="Footer navigation">
+        <nav className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-slate-300" aria-label="Footer navigation">
           <Link href="/" className="hover:text-white">Home</Link>
           <Link href="/#services" className="hover:text-white">Services</Link>
           {NAV_MAIN.slice(1).map((n) => (
@@ -37,14 +37,14 @@ export default function Footer() {
             </Link>
           ))}
         </nav>
-        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-slate-500" aria-label="Footer services">
+        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-slate-300" aria-label="Footer services">
           <span className="font-bold text-slate-400">Services:</span>
           {SERVICE_LINKS.map((s) => (
             <Link key={s.id} href={s.href} className="hover:text-white">
               {s.label}
             </Link>
           ))}
-          <Link href="/#services" className="hover:text-white">
+          <Link href="/#services" className="text-sm font-semibold text-teal-300 transition-colors hover:text-white">
             All Services
           </Link>
         </nav>

@@ -22,28 +22,30 @@ export default function BlogPage() {
   }));
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <Link href="/" className="text-sm font-semibold text-slate-400 hover:text-white">
-        ← Back to home
-      </Link>
-      <div className="mt-8">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">Blog</p>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-          Notes on SEO, websites &amp; getting found on Google
-        </h1>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">
-          Plain-language posts about what actually helps a service business
-          get found, get calls, and get booked — the same thinking that goes
-          into every Web Automate build.
-        </p>
-      </div>
-      <div className="mt-12">
-        <BlogClient />
-      </div>
+    <main>
+      <section className="border-b border-slate-800 bg-[#0d1526]/50 px-4 py-16 sm:px-6 sm:py-20">
+        <div className="mx-auto w-full max-w-7xl">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          />
+          <div className="mx-auto mb-12 mt-8 max-w-3xl text-center">
+            <Link href="/" className="text-sm font-medium text-slate-300 underline-offset-4 hover:underline">
+              ← Back to home
+            </Link>
+            <p className="mt-4 text-sm font-bold uppercase tracking-[0.2em] text-[#14b8a6]">Blog</p>
+            <h1 className="mt-3 text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+              Notes on SEO, websites &amp; getting found on Google
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-slate-300">
+              Plain-language posts about what actually helps a service business
+              get found, get calls, and get booked — the same thinking that goes
+              into every Web Automate build.
+            </p>
+          </div>
+          <BlogClient />
+        </div>
+      </section>
     </main>
   );
 }

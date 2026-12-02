@@ -8,7 +8,7 @@ html {
 }
 
 body {
-  background-color: #070b1a;
+  background-color: #070b14;
   color: #f1f5f9;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -36,23 +36,65 @@ body {
   animation: floaty 5s ease-in-out infinite;
 }
 
+/* Demo chatbot floating button — copied exactly from the demo artifact:
+   bob + glow pulse on the button, two expanding rings, the pill that
+   flashes once per 7s cycle, and the hover head-wiggle. */
+@keyframes chat-bob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.03); }
+}
 @keyframes chat-ring {
   0% { transform: scale(1); opacity: 0.55; }
-  100% { transform: scale(1.55); opacity: 0; }
-}
-/* Demo chatbot floating-button rings: two pulsing teal/emerald rings. */
-.chat-button-ring {
-  animation: chat-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-.chat-button-ring-delayed {
-  animation: chat-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s infinite;
+  80%, 100% { transform: scale(1.55); opacity: 0; }
 }
 @keyframes chat-glow-pulse {
-  0%, 100% { box-shadow: 0 10px 25px -6px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(52, 211, 153, 0.35); }
-  50% { box-shadow: 0 10px 25px -6px rgba(0, 0, 0, 0.5), 0 0 28px 4px rgba(52, 211, 153, 0.45); }
+  0%, 100% { box-shadow: 0 10px 30px -6px rgba(20, 184, 166, 0.65), 0 0 0 0 rgba(46, 107, 255, 0.45), 0 0 22px rgba(20, 184, 166, 0.35); }
+  50% { box-shadow: 0 14px 36px -6px rgba(20, 184, 166, 0.85), 0 0 0 6px rgba(46, 107, 255, 0.12), 0 0 34px rgba(34, 197, 94, 0.5); }
 }
-.chat-glow-pulse {
-  animation: chat-glow-pulse 2.6s ease-in-out infinite;
+@keyframes chat-label-in {
+  0%, 72% { opacity: 0; transform: translateX(8px); }
+  82%, 92% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(8px); }
+}
+@keyframes chat-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+}
+.chat-button {
+  animation: chat-bob 2.6s ease-in-out infinite, chat-glow-pulse 2.6s ease-in-out infinite;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  will-change: transform;
+}
+.chat-button:hover {
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.14) !important;
+  filter: brightness(1.12) saturate(1.1);
+  box-shadow: 0 18px 44px -8px rgba(20, 184, 166, 0.9), 0 0 0 8px rgba(46, 107, 255, 0.16), 0 0 44px rgba(34, 197, 94, 0.65) !important;
+}
+.chat-button:hover .chat-button-icon,
+.chat-button:focus-visible .chat-button-icon {
+  animation: chat-wiggle 0.55s ease-in-out;
+}
+.chat-button-ring {
+  animation: chat-ring 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.chat-button-ring-delayed {
+  animation: chat-ring 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  animation-delay: 1.3s;
+  pointer-events: none;
+}
+.chat-label {
+  animation: chat-label-in 7s ease-in-out infinite;
+}
+.chat-wrap:hover .chat-label {
+  animation: none;
+  opacity: 1;
+  transform: translateX(0);
+  box-shadow: 0 10px 30px -8px rgba(46, 107, 255, 0.65);
 }
 /* Demo contact page pulsing green dot (1.6s). */
 @keyframes pulse-dot {
@@ -63,7 +105,7 @@ body {
   animation: pulse-dot 1.6s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .chat-button-ring, .chat-button-ring-delayed, .chat-glow-pulse, .animate-floaty { animation: none; }
+  .chat-button, .chat-button-ring, .chat-button-ring-delayed, .chat-label, .animate-floaty { animation: none; }
 }
 
 @keyframes fadeUp {

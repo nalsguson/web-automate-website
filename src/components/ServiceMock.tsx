@@ -124,7 +124,7 @@ function VoiceMock() {
 function SeoMock() {
   return (
     <div className="relative w-full max-w-[240px]">
-      <svg viewBox="0 0 220 90" className="h-[90px] w-full" aria-hidden="true">
+      <svg viewBox="0 0 260 70" className="w-full" aria-hidden="true">
         <defs>
           <linearGradient id="seoFill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#22c55e" stopOpacity="0.35" />
@@ -132,11 +132,11 @@ function SeoMock() {
           </linearGradient>
         </defs>
         <path
-          d="M10,75 L50,60 L90,65 L130,40 L170,30 L210,10 L210,90 L10,90 Z"
+          d="M12,58 L59,47 L106,51 L154,31 L201,23 L248,8 L248,70 L12,70 Z"
           fill="url(#seoFill)"
         />
         <polyline
-          points="10,75 50,60 90,65 130,40 170,30 210,10"
+          points="12,58 59,47 106,51 154,31 201,23 248,8"
           fill="none"
           stroke="#22c55e"
           strokeWidth="2.5"
@@ -144,12 +144,12 @@ function SeoMock() {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="grad-text absolute -top-1 right-1 text-3xl font-extrabold">
-        #1
-      </span>
-      <div className="mt-2 space-y-1.5">
-        <div className="h-2 w-28 rounded bg-white/20" />
-        <div className="h-2 w-20 rounded bg-white/10" />
+      <div className="mt-2 flex items-end justify-between">
+        <div className="space-y-1.5">
+          <div className="h-2 w-28 rounded bg-white/20" />
+          <div className="h-2 w-20 rounded bg-white/10" />
+        </div>
+        <span className="grad-text font-display text-3xl font-extrabold">#1</span>
       </div>
     </div>
   );
@@ -157,7 +157,7 @@ function SeoMock() {
 
 export default function ServiceMock({ kind }: { kind: ServiceId }) {
   return (
-    <div className="flex h-40 flex-col items-center justify-center overflow-hidden rounded-t-2xl bg-gradient-to-br from-[#0a1122] via-[#0d1a33] to-[#071410] p-4">
+    <div className="flex h-40 flex-col justify-between overflow-hidden rounded-t-2xl bg-gradient-to-br from-[#0a1122] via-[#0d1a33] to-[#071410] p-4">
       {kind === "website" && <WebsiteMock />}
       {kind === "scheduling" && <SchedulingMock />}
       {kind === "chatbot" && <ChatbotMock />}

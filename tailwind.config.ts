@@ -23,6 +23,11 @@ const config: Config = {
           cyan: "#22d3ee",
         },
       },
+      fontFamily: {
+        // Demo theme: Nunito for display/headings, Manrope for body.
+        display: ["Nunito", "Arial Rounded MT Bold", "Segoe UI", "system-ui", "sans-serif"],
+        sans: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
     },
   },
   plugins: [],

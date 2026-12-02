@@ -40,15 +40,18 @@ function renderMarkdown(content: string): string {
   return html.replace(/(<br \/>)+$/, "");
 }
 
+// Demo's robot face: a WHITE robot head OUTLINE (stroke-only, except the
+// eyes and antenna tip, which are filled white dots). Copied exactly from
+// the demo artifact's BotIcon/Icon.
 export function RobotFace({ className = "h-11 w-11" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" className={className} fill="none" aria-hidden="true">
-      <rect x="10" y="14" width="28" height="24" rx="7" fill="white" />
-      <line x1="24" y1="14" x2="24" y2="8" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="24" cy="6" r="2.5" fill="white" />
-      <circle cx="18" cy="25" r="2.5" fill="#0a1128" />
-      <circle cx="30" cy="25" r="2.5" fill="#0a1128" />
-      <rect x="18" y="31" width="12" height="2.5" rx="1.25" fill="#0a1128" />
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="4" y="8" width="16" height="11" rx="2" />
+      <path d="M12 8V4" />
+      <circle cx="12" cy="3" r="1" fill="currentColor" />
+      <circle cx="9" cy="13" r="1" fill="currentColor" />
+      <circle cx="15" cy="13" r="1" fill="currentColor" />
+      <path d="M9.5 16.5h5" />
     </svg>
   );
 }
@@ -172,30 +175,28 @@ export default function Chatbot() {
           </form>
         </div>
       )}
-      <div className="flex items-center gap-3">
+      <div className="chat-wrap flex items-center gap-3">
         {!open && (
-          <button
-            onClick={() => setOpen(true)}
-            className="hidden items-center gap-2 rounded-full border border-slate-700 bg-navy-850 px-3 py-2 text-sm font-semibold text-white shadow-lg shadow-black/50 min-[420px]:flex"
+          <span
+            className="chat-label pointer-events-none hidden rounded-full border border-white/15 bg-[#0d1526]/95 py-2 pl-3.5 pr-3 text-[13px] font-semibold text-white shadow-xl backdrop-blur min-[420px]:block"
+            aria-hidden="true"
           >
-            Chat with us
-            <span className="flex items-center gap-1.5 text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              Online
-            </span>
-          </button>
+            Chat with us <span className="ml-1 text-emerald-300">● Online</span>
+          </span>
         )}
         <button
           onClick={() => setOpen(!open)}
-          className="chat-glow-pulse animate-floaty relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green text-white shadow-lg shadow-black/50 transition hover:scale-105"
+          className="grad-bg chat-button relative flex h-16 w-16 items-center justify-center rounded-full text-white"
           aria-label={open ? "Close chat" : "Open chat with Web Automate"}
         >
           <span aria-hidden="true" className="chat-button-ring absolute inset-0 rounded-full bg-teal-400/50" />
           <span aria-hidden="true" className="chat-button-ring-delayed absolute inset-0 rounded-full border-2 border-emerald-400/60" />
-          <span className="relative">{open ? <span className="text-2xl leading-none">✕</span> : <RobotFace />}</span>
-          <span className="absolute right-0 top-0 flex h-3.5 w-3.5">
+          <span className="chat-button-icon relative z-10 flex items-center justify-center">
+            {open ? <span className="text-2xl font-light leading-none">×</span> : <RobotFace />}
+          </span>
+          <span className="absolute -right-0.5 -top-0.5 z-20 flex h-4 w-4 items-center justify-center">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-navy-900 bg-emerald-400" />
+            <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-[#070b14] bg-emerald-400" />
           </span>
         </button>
       </div>

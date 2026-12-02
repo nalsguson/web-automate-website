@@ -25,28 +25,31 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "clients", label: "Our Clients" },
 ];
 
+function tabFromParam(p: string | null): Tab {
+  return p === "iphone" || p === "desktop" || p === "clients" ? p : "all";
+}
+
 function PortfolioInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const tabParam = searchParams.get("tab");
-  const initialTab: Tab = tabParam === "clients" ? "clients" : "all";
+  const initialTab: Tab = tabFromParam(tabParam);
   const [tab, setTab] = useState<Tab>(initialTab);
   const extras = EXTRAS;
 
-  // The tab lives in the URL (?tab=clients for Our Clients, no param for
-  // All Templates). Nav clicks are client-side, so the page does not
-  // remount — sync the tab whenever the URL changes, so Portfolio in the
-  // nav always lands on All Templates and Our Clients always lands on
-  // the Our Clients tab.
+  // Every tab lives in the URL (?tab=iphone, ?tab=desktop, ?tab=clients,
+  // no param for All Templates). Nav clicks are client-side, so the page
+  // does not remount — sync the tab whenever the URL changes, so the tab
+  // the user pressed is the tab that shows.
   useEffect(() => {
-    setTab(tabParam === "clients" ? "clients" : "all");
+    setTab(tabFromParam(tabParam));
   }, [tabParam]);
 
   function selectTab(next: Tab) {
     setTab(next);
     router.replace(
-      next === "clients" ? `${pathname}?tab=clients` : pathname,
+      next === "all" ? pathname : `${pathname}?tab=${next}`,
       { scroll: false }
     );
   }
