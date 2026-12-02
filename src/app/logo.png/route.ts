@@ -407,7 +407,7 @@ export async function GET() {
   return new NextResponse(bytes, {
     headers: {
       "Content-Type": "image/png",
-      "Cache-Control": "public, max-age=31536000, immutable",
+      "Cache-Control": "public, max-age=3600",
     },
   });
 }
