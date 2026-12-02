@@ -157,7 +157,7 @@ function SeoMock() {
 
 export default function ServiceMock({ kind }: { kind: ServiceId }) {
   return (
-    <div className="flex h-40 flex-col justify-between overflow-hidden rounded-t-2xl bg-gradient-to-br from-[#0a1122] via-[#0d1a33] to-[#071410] p-4">
+    <div className="flex h-40 flex-col items-center justify-between overflow-hidden rounded-t-2xl bg-gradient-to-br from-[#0a1122] via-[#0d1a33] to-[#071410] p-4">
       {kind === "website" && <WebsiteMock />}
       {kind === "scheduling" && <SchedulingMock />}
       {kind === "chatbot" && <ChatbotMock />}

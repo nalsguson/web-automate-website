@@ -326,7 +326,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Results + How It Works (merged) ---------- */}
-      <section id="results" className="relative scroll-mt-20 overflow-hidden bg-[#0a101f] px-4 py-14 sm:px-6">
+      <section id="results" className="relative scroll-mt-20 overflow-hidden bg-[#070b14] px-4 py-12 sm:px-6">
         <div className="grad-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-blue-600/15 blur-3xl" aria-hidden="true" />
@@ -352,18 +352,18 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-white/10 bg-[#0d1526] p-5 text-center">
+          <div className="mx-auto mt-8 max-w-4xl rounded-2xl border border-teal-400/25 bg-teal-400/[0.06] p-5 text-center">
             <p className="text-sm leading-relaxed text-slate-300">
               We don&apos;t guarantee a #1 ranking — nobody honest can. The
               system is built to give your business the best possible shot at
               ranking, and to turn the traffic you do get into real bookings.
             </p>
           </div>
-          <div id="how" className="relative mt-16 scroll-mt-24 pt-12">
+          <div id="how" className="relative mt-6 scroll-mt-24 pt-6">
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/40 to-transparent" aria-hidden="true" />
-            <div className="mx-auto mb-10 max-w-3xl text-center">
+            <div className="mx-auto mb-8 max-w-3xl text-center">
               <PillEyebrow>How it works</PillEyebrow>
-              <h3 className="font-display mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+              <h3 className="font-display mt-4 text-3xl font-extrabold leading-tight text-white sm:text-4xl">
                 From first call to <span className="grad-text">live website</span>
               </h3>
             </div>

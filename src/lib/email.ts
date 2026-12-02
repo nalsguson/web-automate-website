@@ -80,7 +80,7 @@ export async function sendOwnerNotification(lead: LeadInput): Promise<boolean> {
   }
 }
 
-/** Customer confirmation — branded HTML, WA logo embedded inline, plus plain-text fallback. */
+/** Customer confirmation — branded HTML (logo loaded from the live site URL so it displays in email clients), plus plain-text fallback. */
 export async function sendCustomerConfirmation(lead: LeadInput): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
@@ -111,7 +111,7 @@ export async function sendCustomerConfirmation(lead: LeadInput): Promise<boolean
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#050505;padding:32px 16px;"><tr><td align="center">
 <table width="560" cellpadding="0" cellspacing="0" style="background:#0a1128;border:1px solid #1e293b;border-radius:16px;overflow:hidden;">
 <tr><td align="center" style="padding:32px 24px 8px;">
-<img src="cid:wa-logo" alt="Web Automate" width="220" style="display:block;" />
+<img src="https://www.webautomate.net/webautomate-logo.png" alt="Web Automate" width="220" style="display:block;margin:0 auto;" />
 <p style="margin:16px 0 0;font-size:12px;letter-spacing:3px;color:#94a3b8;">WEBSITES THAT RANK. SYSTEMS THAT RUN THEMSELVES.</p>
 </td></tr>
 <tr><td style="padding:16px 32px 8px;">
@@ -134,17 +134,10 @@ export async function sendCustomerConfirmation(lead: LeadInput): Promise<boolean
 </td></tr></table>
 </body></html>`;
 
-  // WA logo: decode the exact logo bytes embedded in src/lib/logo.ts.
-  // (The PNG in /public was corrupted on upload to GitHub, so do not read it from disk.)
-  let attachments: { filename: string; content: Buffer; contentId: string }[] = [];
-  try {
-    const { LOGO_PNG_BASE64 } = await import("./logo");
-    const buf = Buffer.from(LOGO_PNG_BASE64, "base64");
-    attachments = [{ filename: "webautomate-logo.png", content: buf, contentId: "wa-logo" }];
-  } catch {
-    console.warn("[email] logo could not be decoded for confirmation email — sending without inline logo");
-  }
-
+  // Logo is referenced by its absolute URL on the live site
+  // (https://www.webautomate.net/webautomate-logo.png — white artwork on
+  // the dark email background). The previous cid: inline attachment did
+  // not render in email clients, so no attachment is sent anymore.
   try {
     const { error } = await resend.emails.send({
       from: FROM,
@@ -152,7 +145,6 @@ export async function sendCustomerConfirmation(lead: LeadInput): Promise<boolean
       subject: `You're in, ${firstName}! Your Web Automate demo request is confirmed`,
       text,
       html,
-      attachments: attachments.length ? attachments : undefined,
     });
     if (error) {
       console.error("[email] confirmation failed:", error);

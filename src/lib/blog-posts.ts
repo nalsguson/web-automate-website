@@ -5,7 +5,7 @@ import {
 } from "./blog-images";
 
 // The demo's 3 blog posts, verbatim from the demo's posts table, newest
-// first. Hero images are regenerated equivalents (see blog-images.ts).
+// first. Hero images are the demo's exact images, cropped from the user's screenshot of the demo blog page (see blog-images.ts).
 export type BlogBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
