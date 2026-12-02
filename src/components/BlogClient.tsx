@@ -49,7 +49,7 @@ export default function BlogClient() {
 
   return (
     <div>
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {BLOG_POSTS.map((post) => (
           <article
             key={post.id}
@@ -63,6 +63,9 @@ export default function BlogClient() {
               <img
                 src={post.image}
                 alt={post.imageAlt}
+                width={2048}
+                height={1152}
+                loading="lazy"
                 className="aspect-[16/9] w-full object-cover"
               />
               <div className="p-6">
@@ -97,6 +100,8 @@ export default function BlogClient() {
             <img
               src={openPost.image}
               alt={openPost.imageAlt}
+              width={2048}
+              height={1152}
               className="aspect-[16/9] w-full object-cover"
             />
             <div className="p-6 sm:p-8">

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { LOGO_DATA_URI } from "@/lib/logo";
-import { CONTACT } from "@/lib/services";
+import { CONTACT, SERVICES } from "@/lib/services";
 import { SERVICE_LINKS, NAV_MAIN, FREE_DEMO_HREF } from "@/lib/site";
 
 export default function Header() {
@@ -96,17 +96,32 @@ export default function Header() {
               Services <span className={`text-xs transition-transform ${servicesOpen ? "rotate-180" : ""}`}>▾</span>
             </button>
             {servicesOpen && (
-              <div className="absolute left-1/2 top-full z-50 mt-3 w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-slate-700 bg-navy-850 shadow-2xl shadow-black/60">
-                {SERVICE_LINKS.map((s) => (
+              <div
+                className="absolute left-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-[#0d1526] p-2 shadow-2xl"
+                role="menu"
+                aria-label="Services"
+              >
+                {SERVICES.map((s) => (
                   <Link
                     key={s.id}
-                    href={s.href}
+                    href={`/services/${s.id}`}
                     onClick={() => setServicesOpen(false)}
-                    className="block px-5 py-3 text-sm text-slate-200 hover:bg-slate-800 hover:text-white"
+                    className="block rounded-xl px-3 py-2.5 hover:bg-white/5"
                   >
-                    {s.label}
+                    <span className="block text-sm font-bold text-white">
+                      <span className="mr-2">{s.icon}</span>
+                      {s.title}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-slate-400">{s.tagline}</span>
                   </Link>
                 ))}
+                <Link
+                  href="/#services"
+                  onClick={() => setServicesOpen(false)}
+                  className="mt-1 block border-t border-white/10 px-3 py-2.5 text-sm font-semibold text-teal-300 hover:bg-white/5"
+                >
+                  See all services →
+                </Link>
               </div>
             )}
           </div>
@@ -150,16 +165,24 @@ export default function Header() {
                   <p className="px-5 pb-1 pt-3 text-xs font-bold uppercase tracking-widest text-slate-500">
                     Services
                   </p>
-                  {SERVICE_LINKS.map((s) => (
+                  {SERVICES.map((s) => (
                     <Link
                       key={s.id}
-                      href={s.href}
+                      href={`/services/${s.id}`}
                       onClick={() => setMobileOpen(false)}
                       className="block px-5 py-2.5 pl-8 text-sm text-slate-200 hover:bg-slate-800 hover:text-white"
                     >
-                      {s.label}
+                      <span className="mr-2">{s.icon}</span>
+                      {s.title}
                     </Link>
                   ))}
+                  <Link
+                    href="/#services"
+                    onClick={() => setMobileOpen(false)}
+                    className="block px-5 py-2.5 pl-8 text-sm font-semibold text-teal-300 hover:bg-slate-800"
+                  >
+                    See all services →
+                  </Link>
                   {NAV_MAIN.slice(1).map((n) => (
                     <Link
                       key={n.href}

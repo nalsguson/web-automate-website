@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SERVICES } from "@/lib/services";
 
 export default function DemoForm({ preselectedService }: { preselectedService?: string }) {
@@ -12,6 +12,16 @@ export default function DemoForm({ preselectedService }: { preselectedService?: 
     services: preselectedService ? [preselectedService] : ([] as string[]),
     project_details: "",
   });
+
+  // Preselection comes from the URL (?service=…); nav clicks are
+  // client-side so the form does not remount — resync whenever the
+  // preselected service changes (e.g. service CTA → plain Contact link).
+  useEffect(() => {
+    setForm((f) => ({
+      ...f,
+      services: preselectedService ? [preselectedService] : [],
+    }));
+  }, [preselectedService]);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -26,6 +36,19 @@ export default function DemoForm({ preselectedService }: { preselectedService?: 
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    // Demo validation messages (custom, red-400) — not browser-native.
+    if (!form.name.trim()) {
+      setError("Please add your name.");
+      return;
+    }
+    if (!form.email.trim()) {
+      setError("Please add your email so we can reach you.");
+      return;
+    }
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
+      setError("That email doesn't look right — check it and try again.");
+      return;
+    }
     setStatus("sending");
     setError("");
     try {
@@ -46,7 +69,9 @@ export default function DemoForm({ preselectedService }: { preselectedService?: 
   if (status === "done") {
     return (
       <div className="rounded-2xl border border-brand-green/40 bg-brand-green/10 p-8 text-center animate-fade-up">
-        <p className="text-4xl">✅</p>
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-2xl font-bold text-emerald-300">
+          ✓
+        </span>
         <h3 className="mt-3 text-2xl font-bold">Request received</h3>
         <p className="mt-2 text-slate-300">
           Thanks, {form.name.split(" ")[0] || "friend"} — we&apos;ll reach out
@@ -74,18 +99,18 @@ export default function DemoForm({ preselectedService }: { preselectedService?: 
   }
 
   const inputCls =
-    "w-full rounded-xl border border-slate-600 bg-navy-900 px-4 py-3 text-white placeholder:text-slate-500 focus:border-brand-teal focus:outline-none";
+    "w-full rounded-xl border border-white/10 bg-[#131f38] px-4 py-3 text-[15px] text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none";
 
   return (
-    <form onSubmit={submit} className="space-y-5 rounded-2xl border border-slate-700 bg-navy-850 p-6 sm:p-8">
+    <form onSubmit={submit} noValidate className="space-y-5 rounded-2xl border border-white/10 bg-[#0d1526] p-5 sm:p-6">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className="mb-1.5 block text-sm font-semibold" htmlFor="demo-name">Your name *</label>
-          <input id="demo-name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Jane Smith" className={inputCls} />
+          <input id="demo-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Jane Smith" className={inputCls} />
         </div>
         <div>
           <label className="mb-1.5 block text-sm font-semibold" htmlFor="demo-email">Email *</label>
-          <input id="demo-email" required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="jane@yourbusiness.com" className={inputCls} />
+          <input id="demo-email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="jane@yourbusiness.com" className={inputCls} />
         </div>
         <div>
           <label className="mb-1.5 block text-sm font-semibold" htmlFor="demo-phone">Phone</label>
@@ -99,21 +124,21 @@ export default function DemoForm({ preselectedService }: { preselectedService?: 
 
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">What are you interested in? (pick any)</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
           {SERVICES.map((s) => (
             <label
               key={s.id}
               className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 text-sm transition ${
                 form.services.includes(s.id)
-                  ? "border-brand-teal bg-brand-teal/10 text-white"
-                  : "border-slate-700 bg-navy-900 text-slate-300 hover:border-slate-500"
+                  ? "border-blue-500 bg-blue-500/10 text-white"
+                  : "border-white/10 bg-[#131f38] text-slate-300 hover:border-slate-500"
               }`}
             >
               <input
                 type="checkbox"
                 checked={form.services.includes(s.id)}
                 onChange={() => toggleService(s.id)}
-                className="mt-0.5 h-4 w-4 accent-teal-500"
+                className="mt-0.5 h-4 w-4 accent-emerald-500"
               />
               <span>
                 <span className="mr-1">{s.icon}</span>
@@ -137,7 +162,7 @@ export default function DemoForm({ preselectedService }: { preselectedService?: 
       </div>
 
       {status === "error" && (
-        <p className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p>
+        <p className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-400">{error}</p>
       )}
 
       <button

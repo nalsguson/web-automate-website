@@ -9,21 +9,15 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">Contact</p>
-      <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-        Contact Web Automate — Frankfort, IL
-      </h1>
-      <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">
-        Questions about a website, online scheduling, an AI chatbot, an AI
-        voice receptionist, or SEO for your service business? Reach out any
-        way you like — we&apos;re based in Frankfort, Illinois, build for
-        service businesses across the entire United States, and answer every
-        request within 24 hours.
-      </p>
-      <div className="mt-10">
-        <ContactClient />
-      </div>
+    <main>
+      <section className="relative overflow-hidden border-b border-slate-800 bg-[#0d1526]/50 px-4 py-16 sm:px-6 sm:py-20">
+        <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#2e6bff]/20 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-24 -top-16 h-96 w-96 rounded-full bg-[#14b8a6]/15 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-32 left-16 h-96 w-96 rounded-full bg-[#22c55e]/10 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto max-w-7xl">
+          <ContactClient />
+        </div>
+      </section>
     </main>
   );
 }

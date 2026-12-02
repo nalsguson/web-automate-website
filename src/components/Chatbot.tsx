@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { FREE_DEMO_HREF } from "@/lib/site";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-function RobotFace() {
+export function RobotFace({ className = "h-11 w-11" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" className="h-11 w-11" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 48 48" className={className} fill="none" aria-hidden="true">
       <rect x="10" y="14" width="28" height="24" rx="7" fill="white" />
       <line x1="24" y1="14" x2="24" y2="8" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
       <circle cx="24" cy="6" r="2.5" fill="white" />
@@ -74,13 +73,13 @@ export default function Chatbot() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-3">
       {open && (
         <div className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-slate-700 bg-navy-850 shadow-2xl shadow-black/60 animate-fade-up">
           <div className="flex items-center justify-between bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green px-4 py-3">
-            <div>
+            <div className="flex items-center gap-3">
+              <RobotFace />
               <p className="font-bold text-white">Web Automate Assistant</p>
-              <p className="text-xs text-white/80">Answers about our services &amp; free demo</p>
             </div>
             <button
               onClick={() => setOpen(false)}
@@ -110,12 +109,6 @@ export default function Chatbot() {
             )}
             <div ref={bottomRef} />
           </div>
-          <a
-            href={FREE_DEMO_HREF}
-            className="mx-3 mb-1 mt-3 block rounded-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green px-4 py-2.5 text-center text-sm font-bold text-white"
-          >
-            Get a Free Demo
-          </a>
           <form
             className="flex gap-2 p-3"
             onSubmit={(e) => {
@@ -143,7 +136,7 @@ export default function Chatbot() {
         {!open && (
           <button
             onClick={() => setOpen(true)}
-            className="flex items-center gap-2 rounded-full border border-slate-700 bg-navy-850 px-3 py-2 text-sm font-semibold text-white shadow-lg shadow-black/50"
+            className="hidden items-center gap-2 rounded-full border border-slate-700 bg-navy-850 px-3 py-2 text-sm font-semibold text-white shadow-lg shadow-black/50 min-[420px]:flex"
           >
             Chat with us
             <span className="flex items-center gap-1.5 text-emerald-400">
@@ -154,11 +147,16 @@ export default function Chatbot() {
         )}
         <button
           onClick={() => setOpen(!open)}
-          className="animate-floaty relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green text-white shadow-lg shadow-black/50 transition hover:scale-105"
+          className="chat-glow-pulse animate-floaty relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green text-white shadow-lg shadow-black/50 transition hover:scale-105"
           aria-label={open ? "Close chat" : "Open chat with Web Automate"}
         >
-          {open ? <span className="text-2xl leading-none">✕</span> : <RobotFace />}
-          <span className="absolute right-0 top-0 h-3.5 w-3.5 rounded-full border-2 border-navy-900 bg-emerald-400" />
+          <span aria-hidden="true" className="chat-button-ring absolute inset-0 rounded-full bg-teal-400/50" />
+          <span aria-hidden="true" className="chat-button-ring-delayed absolute inset-0 rounded-full border-2 border-emerald-400/60" />
+          <span className="relative">{open ? <span className="text-2xl leading-none">✕</span> : <RobotFace />}</span>
+          <span className="absolute right-0 top-0 flex h-3.5 w-3.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-navy-900 bg-emerald-400" />
+          </span>
         </button>
       </div>
     </div>

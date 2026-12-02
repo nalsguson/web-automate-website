@@ -3,9 +3,12 @@ import { SERVICES } from "./services";
 // Shared navigation for the whole live site — mirrors the demo website's
 // nav order exactly: Home, Services, Our Clients, Portfolio, Industries,
 // Service Area, ROI Calculator, Blog, Contact. The footer mirrors it too.
+// Service labels are the demo's full service titles (not short names):
+// the header dropdown, mobile menu, and footer services row all show
+// the full title, matching the demo.
 export const SERVICE_LINKS = SERVICES.map((s) => ({
   id: s.id,
-  label: s.short,
+  label: s.title,
   href: `/services/${s.id}`,
 }));
 

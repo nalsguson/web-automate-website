@@ -16,39 +16,55 @@ const SUBURBS = [
   "Peotone", "Manteno", "Bourbonnais", "Kankakee",
 ];
 
-function UsFlag() {
-  // Hand-drawn US flag SVG (the demo uses an SVG, not an emoji flag).
-  const stripes = Array.from({ length: 13 }, (_, i) => i);
-  const starRows = [6, 5, 6, 5, 6, 5, 6, 5, 6];
+function UsFlag({ className = "h-9 w-[54px]" }: { className?: string }) {
+  // Verbatim copy of the demo's UsFlag (client/src/App.tsx): hand-drawn
+  // SVG, viewBox 0 0 78 39, 13 stripes, navy canton, 30 stars in a 5x6
+  // grid. The demo itself draws 30 stars, not the real flag's 50.
+  const stripeH = 3;
   return (
     <svg
-      viewBox="0 0 190 100"
-      className="h-16 w-auto"
+      viewBox="0 0 78 39"
+      className={className}
       role="img"
       aria-label="United States flag"
     >
-      {stripes.map((i) => (
-        <rect
-          key={i}
-          x="0"
-          y={i * (100 / 13)}
-          width="190"
-          height={100 / 13}
-          fill={i % 2 === 0 ? "#b22234" : "#ffffff"}
-        />
-      ))}
-      <rect x="0" y="0" width="76" height={(100 / 13) * 7} fill="#3c3b6e" />
-      {starRows.map((count, r) =>
-        Array.from({ length: count }, (_, c) => (
-          <circle
-            key={`${r}-${c}`}
-            cx={count === 6 ? 7 + c * 12.4 : 13.2 + c * 12.4}
-            cy={4.5 + r * 6.4}
-            r="1.8"
-            fill="#ffffff"
+      <defs>
+        <clipPath id="us-flag-clip">
+          <rect width="78" height="39" rx="5" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#us-flag-clip)">
+        {Array.from({ length: 13 }, (_, i) => (
+          <rect
+            key={i}
+            y={i * stripeH}
+            width="78"
+            height={stripeH}
+            fill={i % 2 === 0 ? "#b22234" : "#ffffff"}
           />
-        ))
-      )}
+        ))}
+        <rect width="31.2" height={stripeH * 7} fill="#3c3b6e" />
+        {Array.from({ length: 5 }, (_, r) =>
+          Array.from({ length: 6 }, (_, c) => (
+            <circle
+              key={`${r}-${c}`}
+              cx={3.2 + c * 5.1}
+              cy={3 + r * 4}
+              r="1.15"
+              fill="#ffffff"
+            />
+          ))
+        )}
+      </g>
+      <rect
+        width="77"
+        height="38"
+        x="0.5"
+        y="0.5"
+        rx="5"
+        fill="none"
+        stroke="rgba(255,255,255,0.3)"
+      />
     </svg>
   );
 }
@@ -94,7 +110,7 @@ export default function ServiceAreaPage() {
           </p>
         </div>
         <div className="rounded-3xl border border-slate-800 bg-navy-850 p-6">
-          <UsFlag />
+          <UsFlag className="h-9 w-[54px] drop-shadow-[0_2px_6px_rgba(46,107,255,0.45)]" />
           <h2 className="mt-3 text-xl font-bold text-white">Anywhere in the United States</h2>
           <p className="mt-2 leading-relaxed text-slate-400">
             Websites are built online — the demo, the build, the launch, the

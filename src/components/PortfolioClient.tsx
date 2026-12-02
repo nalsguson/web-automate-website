@@ -1,13 +1,22 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import DemoRolodex from "@/components/DemoRolodex";
-import { ALL_23_DEMOS, loadExtraImages, type ExtraImages } from "@/lib/portfolio-demos";
+import { ALL_23_DEMOS, type ExtraImages } from "@/lib/portfolio-demos";
+import { EXTRA_IPHONE_IMAGES } from "@/lib/portfolio-extra-images";
+import { EXTRA_DESKTOP_IMAGES } from "@/lib/portfolio-extra-desktop-images";
 import { FREE_DEMO_HREF } from "@/lib/site";
 
 type Tab = "all" | "iphone" | "desktop" | "clients";
+
+// The 13 screenshot demos ship with the page, like the demo — no lazy
+// loading, no "Loading preview…" placeholders.
+const EXTRAS: ExtraImages = {
+  iphone: EXTRA_IPHONE_IMAGES,
+  desktop: EXTRA_DESKTOP_IMAGES,
+};
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "all", label: "All Templates" },
@@ -18,25 +27,29 @@ const TABS: { id: Tab; label: string }[] = [
 
 function PortfolioInner() {
   const searchParams = useSearchParams();
-  const initialTab: Tab = searchParams.get("tab") === "clients" ? "clients" : "all";
+  const router = useRouter();
+  const pathname = usePathname();
+  const tabParam = searchParams.get("tab");
+  const initialTab: Tab = tabParam === "clients" ? "clients" : "all";
   const [tab, setTab] = useState<Tab>(initialTab);
-  // The 13 screenshot demos load on demand, so the home page never ships
-  // their ~5 MB of images in its first-load bundle.
-  const [extras, setExtras] = useState<ExtraImages | null>(null);
+  const extras = EXTRAS;
+
+  // The tab lives in the URL (?tab=clients for Our Clients, no param for
+  // All Templates). Nav clicks are client-side, so the page does not
+  // remount — sync the tab whenever the URL changes, so Portfolio in the
+  // nav always lands on All Templates and Our Clients always lands on
+  // the Our Clients tab.
   useEffect(() => {
-    let cancelled = false;
-    loadExtraImages()
-      .then((e) => {
-        if (!cancelled) setExtras(e);
-      })
-      .catch(() => {
-        // Extra screenshots stay unloaded; their slots keep placeholders
-        // instead of crashing the page (e.g. a chunk failing to load).
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    setTab(tabParam === "clients" ? "clients" : "all");
+  }, [tabParam]);
+
+  function selectTab(next: Tab) {
+    setTab(next);
+    router.replace(
+      next === "clients" ? `${pathname}?tab=clients` : pathname,
+      { scroll: false }
+    );
+  }
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
@@ -55,7 +68,7 @@ function PortfolioInner() {
         {TABS.map((t) => (
           <button
             key={t.id}
-            onClick={() => setTab(t.id)}
+            onClick={() => selectTab(t.id)}
             className={`rounded-full px-5 py-2.5 text-sm font-bold ${
               tab === t.id
                 ? "bg-gradient-to-r from-brand-blue to-brand-green text-white"

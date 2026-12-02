@@ -17,6 +17,9 @@ function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; 
   );
 }
 
+// Home page section order — exactly the demo's: Hero → Services →
+// Portfolio → Sample Dashboard → About + Why → Results + How It Works →
+// Contact (free demo form) → Footer.
 export default function Home() {
   return (
     <div>
@@ -61,20 +64,22 @@ export default function Home() {
           </div>
 
           {/* Hero sample dashboard preview — 3 stats only, no visits */}
-          <div className="mx-auto mt-14 max-w-3xl animate-floaty rounded-2xl border border-slate-700 bg-navy-850/90 p-5 shadow-2xl shadow-black/50">
+          <div className="relative mx-auto mt-14 max-w-3xl animate-floaty overflow-hidden rounded-2xl border border-white/10 bg-[#0a1120]/95 p-5 shadow-2xl shadow-blue-500/20">
+            <div className="grad-bg absolute inset-x-0 top-0 h-px" aria-hidden="true" />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-bold text-white">Sample Dashboard — Preview</p>
-              <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300">SAMPLE DATA — PREVIEW</span>
+              <p className="text-[15px] font-bold text-white">Sample Dashboard — Preview</p>
+              <span className="rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300">SAMPLE DATA — PREVIEW</span>
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-3">
+            <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-3">
               {[
-                ["37", "New leads this month"],
-                ["52", "Phone calls"],
-                ["21", "Online bookings"],
-              ].map(([value, label]) => (
-                <div key={label} className="rounded-xl bg-navy-900 p-3 text-center">
-                  <p className="text-2xl font-extrabold text-white">{value}</p>
-                  <p className="mt-0.5 text-xs text-slate-400">{label}</p>
+                ["37", "New leads this month", "from-blue-500 to-sky-400", "text-sky-300"],
+                ["52", "Phone calls", "from-teal-500 to-teal-400", "text-teal-300"],
+                ["21", "Online bookings", "from-emerald-500 to-green-400", "text-emerald-300"],
+              ].map(([value, label, bar, numCls]) => (
+                <div key={label} className="overflow-hidden rounded-xl bg-black/40 text-center">
+                  <div className={`h-1 bg-gradient-to-r ${bar}`} aria-hidden="true" />
+                  <p className={`pt-2 text-[26px] font-extrabold leading-none ${numCls}`}>{value}</p>
+                  <p className="px-2 pb-3 pt-1 text-xs text-slate-400">{label}</p>
                 </div>
               ))}
             </div>
@@ -111,6 +116,33 @@ export default function Home() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* ---------- Portfolio ---------- */}
+      <section id="portfolio" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6">
+        <SectionHead
+          eyebrow="Portfolio"
+          title="Building Websites That Drive Results"
+          sub="Demo website designs we've built to show what's possible — one for every kind of service business, in iPhone and desktop views. Real client websites will join them here as projects launch."
+        />
+        <Portfolio />
+        <div className="mt-10 text-center">
+          <Link href="/portfolio" className="inline-block rounded-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green px-7 py-3.5 font-bold text-white">
+            View Full Portfolio
+          </Link>
+        </div>
+      </section>
+
+      {/* ---------- Sample Dashboard ---------- */}
+      <section id="dashboard" className="border-y border-slate-800 bg-navy-850/50 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHead
+            eyebrow="Monthly report — example"
+            title="Sample Dashboard"
+            sub="This is an example of the monthly report a client would receive. Every number below is sample data, shown so you can see what the reporting looks like."
+          />
+          <SampleDashboard />
         </div>
       </section>
 
@@ -209,33 +241,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ---------- Sample Dashboard ---------- */}
-      <section id="dashboard" className="border-y border-slate-800 bg-navy-850/50 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHead
-            eyebrow="Monthly report — example"
-            title="Sample Dashboard"
-            sub="This is an example of the monthly report a client would receive. Every number below is sample data, shown so you can see what the reporting looks like."
-          />
-          <SampleDashboard />
-        </div>
-      </section>
-
-      {/* ---------- Portfolio ---------- */}
-      <section id="portfolio" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6">
-        <SectionHead
-          eyebrow="Portfolio"
-          title="Building Websites That Drive Results"
-          sub="Demo website designs we've built to show what's possible — one for every kind of service business, in iPhone and desktop views. Real client websites will join them here as projects launch."
-        />
-        <Portfolio />
-        <div className="mt-10 text-center">
-          <Link href="/portfolio" className="inline-block rounded-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green px-7 py-3.5 font-bold text-white">
-            View Full Portfolio
-          </Link>
         </div>
       </section>
 
