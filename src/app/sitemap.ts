@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SERVICES } from "@/lib/services";
+import { BLOG_POSTS } from "@/lib/blog-posts";
+import { SITE_URL } from "@/lib/seo";
 
-const BASE = "https://webautomate.net";
+const BASE = SITE_URL;
 const TODAY = new Date("2026-12-02");
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -18,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/service-area`, lastModified: TODAY, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/roi-calculator`, lastModified: TODAY, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/blog`, lastModified: TODAY, changeFrequency: "weekly", priority: 0.8 },
+    ...BLOG_POSTS.map((p) => ({
+      url: `${BASE}/blog/${p.slug}`,
+      lastModified: TODAY,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     { url: `${BASE}/contact`, lastModified: TODAY, changeFrequency: "monthly", priority: 0.9 },
   ];
   return pages;

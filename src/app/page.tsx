@@ -170,7 +170,7 @@ export default function Home() {
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl">
               <span className="bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green bg-clip-text text-transparent">
                 Websites That Rank.
-              </span>
+              </span>{" "}
               <br />
               <span className="bg-gradient-to-r from-brand-blue via-brand-teal to-brand-green bg-clip-text text-transparent">
                 Systems That Run Themselves.

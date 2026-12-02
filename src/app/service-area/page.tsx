@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FREE_DEMO_HREF } from "@/lib/site";
+import { Breadcrumbs, breadcrumbJsonLd } from "@/components/Breadcrumbs";
+import { DESCRIPTIONS, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Service Area | Web Automate",
-  description:
-    "Web Automate is based in Frankfort, IL and builds websites for service businesses in Chicago, the suburbs, and every state in the U.S. — everything designed, delivered, and supported online.",
-};
+  description: DESCRIPTIONS.serviceArea,
+  path: "/service-area",
+});
 
 const SUBURBS = [
   "Mokena", "New Lenox", "Tinley Park", "Orland Park", "Joliet", "Homer Glen",
@@ -70,12 +72,18 @@ function UsFlag({ className = "h-9 w-[54px]" }: { className?: string }) {
 }
 
 export default function ServiceAreaPage() {
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Service Area", href: "/service-area" },
+  ];
   return (
     <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs)) }}
+      />
+      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Service Area" }]} />
       <h2 className="sr-only">Where Web Automate builds websites</h2>
-      <Link href="/" className="text-sm font-semibold text-slate-400 hover:text-white">
-        ← Back to home
-      </Link>
       <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
         Service Area
       </p>

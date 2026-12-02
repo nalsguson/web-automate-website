@@ -2,42 +2,60 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Chatbot from "@/components/Chatbot";
 import SiteChrome from "@/components/SiteChrome";
+import { DESCRIPTIONS, OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Web Automate | Websites That Rank. Systems That Run Themselves.",
-  description:
-    "Web Automate builds websites for local service businesses — with scheduling, an AI chatbot, an AI voice receptionist, and SEO built in — so you get found on Google and never miss a customer again. Based in Frankfort, IL, serving service businesses across the entire United States. Request a free demo.",
+  description: DESCRIPTIONS.home,
   robots: { index: true, follow: true },
+  icons: { icon: "/favicon.svg" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     title: "Web Automate | Websites That Rank. Systems That Run Themselves.",
-    description:
-      "Websites, scheduling, AI chatbot, AI voice receptionist, and SEO — for local service businesses across the entire United States. Based in Frankfort, IL.",
-    url: "https://webautomate.net",
+    description: DESCRIPTIONS.home,
+    url: SITE_URL,
     siteName: "Web Automate",
     type: "website",
+    images: [{ url: OG_IMAGE, width: 736, height: 103, alt: "Web Automate" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Web Automate | Websites That Rank. Systems That Run Themselves.",
-    description:
-      "Websites, scheduling, AI chatbot, AI voice receptionist, and SEO — for local service businesses across the entire United States. Based in Frankfort, IL.",
+    description: DESCRIPTIONS.home,
+    images: [OG_IMAGE],
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "ProfessionalService",
   name: "Web Automate",
   description:
     "Website design, SEO, scheduling systems, AI chatbot, and AI voice receptionist services for local service-based businesses across the United States.",
-  url: "https://webautomate.net",
+  url: SITE_URL,
+  image: OG_IMAGE,
+  logo: OG_IMAGE,
   email: "infowebautomate@gmail.com",
   telephone: "+1-815-412-4915",
+  priceRange: "$$",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Frankfort",
     addressRegion: "IL",
     addressCountry: "US",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 41.5012,
+    longitude: -87.885,
+  },
+  // The site answers 24/7 (AI chatbot) and replies within 24 hours.
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "00:00",
+    closes: "23:59",
   },
   areaServed: [
     { "@type": "City", name: "Frankfort" },

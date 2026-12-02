@@ -152,6 +152,9 @@ export default function DemoRolodex({
                     <img
                       src={iphoneSrc}
                       alt={`${demo.name} — iPhone demo screenshot`}
+                      width={270}
+                      height={480}
+                      loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   ) : (
@@ -211,6 +214,9 @@ export default function DemoRolodex({
                     <img
                       src={desktopSrc}
                       alt={`${demo.name} — desktop demo screenshot`}
+                      width={1440}
+                      height={900}
+                      loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   ) : (

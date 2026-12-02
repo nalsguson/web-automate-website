@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import DemoRolodex from "@/components/DemoRolodex";
 import { ALL_23_DEMOS, type ExtraImages } from "@/lib/portfolio-demos";
@@ -25,16 +25,13 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "clients", label: "Our Clients" },
 ];
 
-function tabFromParam(p: string | null): Tab {
-  return p === "iphone" || p === "desktop" || p === "clients" ? p : "all";
-}
-
-function PortfolioInner() {
-  const searchParams = useSearchParams();
+// The tab comes from the server page as a prop (read from the URL
+// server-side). It must NOT be read with useSearchParams here — that
+// hook forces this whole subtree to render client-side only, leaving
+// the server HTML empty for crawlers.
+export default function PortfolioClient({ initialTab }: { initialTab: Tab }) {
   const router = useRouter();
   const pathname = usePathname();
-  const tabParam = searchParams.get("tab");
-  const initialTab: Tab = tabFromParam(tabParam);
   const [tab, setTab] = useState<Tab>(initialTab);
   const extras = EXTRAS;
 
@@ -43,8 +40,8 @@ function PortfolioInner() {
   // does not remount — sync the tab whenever the URL changes, so the tab
   // the user pressed is the tab that shows.
   useEffect(() => {
-    setTab(tabFromParam(tabParam));
-  }, [tabParam]);
+    setTab(initialTab);
+  }, [initialTab]);
 
   function selectTab(next: Tab) {
     setTab(next);
@@ -55,18 +52,7 @@ function PortfolioInner() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-      <div className="text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-          Demo Websites
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-400">
-          Browse all twenty-three demo websites — real designs built for real
-          trades. Every demo is a full website concept: find your trade and
-          see what yours could look like.
-        </p>
-      </div>
-
+    <div>
       <div className="mt-10 flex flex-wrap justify-center gap-2">
         {TABS.map((t) => (
           <button
@@ -117,14 +103,6 @@ function PortfolioInner() {
           </>
         )}
       </div>
-    </main>
-  );
-}
-
-export default function PortfolioClient() {
-  return (
-    <Suspense>
-      <PortfolioInner />
-    </Suspense>
+    </div>
   );
 }

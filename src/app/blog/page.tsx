@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import BlogClient from "@/components/BlogClient";
 import { BLOG_POSTS } from "@/lib/blog-posts";
+import { Breadcrumbs, breadcrumbJsonLd } from "@/components/Breadcrumbs";
+import { DESCRIPTIONS, SITE_URL, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Blog | Web Automate",
-  description:
-    "Plain-language posts about what actually helps a service business get found, get calls, and get booked — the same thinking that goes into every Web Automate build.",
-};
+  description: DESCRIPTIONS.blog,
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const jsonLd = BLOG_POSTS.map((post) => ({
@@ -15,11 +16,16 @@ export default function BlogPage() {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
+    image: `${SITE_URL}/blog-images/${post.slug}`,
     datePublished: "2026-12-02",
-    author: { "@type": "Organization", name: "Web Automate", url: "https://webautomate.net" },
-    publisher: { "@type": "Organization", name: "Web Automate", url: "https://webautomate.net" },
-    mainEntityOfPage: "https://webautomate.net/blog",
+    author: { "@type": "Organization", name: "Web Automate", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "Web Automate", url: SITE_URL },
+    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
   }));
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Blog", href: "/blog" },
+  ];
 
   return (
     <main>
@@ -29,10 +35,12 @@ export default function BlogPage() {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs)) }}
+          />
+          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Blog" }]} />
           <div className="mx-auto mb-12 mt-8 max-w-3xl text-center">
-            <Link href="/" className="text-sm font-medium text-slate-300 underline-offset-4 hover:underline">
-              ← Back to home
-            </Link>
             <p className="mt-4 text-sm font-bold uppercase tracking-[0.2em] text-[#14b8a6]">Blog</p>
             <h1 className="mt-3 text-3xl font-extrabold leading-tight text-white sm:text-4xl">
               Notes on SEO, websites &amp; getting found on Google

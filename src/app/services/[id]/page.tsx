@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICES, SERVICE_PAGES, type ServiceId } from "@/lib/services";
+import { DESCRIPTIONS, SITE_URL, pageMeta } from "@/lib/seo";
+import { Breadcrumbs, breadcrumbJsonLd } from "@/components/Breadcrumbs";
 import ServiceMock from "@/components/ServiceMock";
 
 export function generateStaticParams() {
@@ -11,10 +13,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {
   const service = SERVICES.find((s) => s.id === params.id);
   if (!service) return {};
-  return {
+  return pageMeta({
     title: `${service.title} | Web Automate`,
-    description: `${service.tagline} ${service.body}`,
-  };
+    description: DESCRIPTIONS[service.id],
+    path: `/services/${service.id}`,
+  });
 }
 
 function CheckIcon({ className = "mt-0.5 h-[18px] w-[18px] shrink-0 text-emerald-400" }: { className?: string }) {
@@ -35,6 +38,7 @@ export default function ServicePage({ params }: { params: { id: string } }) {
   if (!service) notFound();
   const page = SERVICE_PAGES[service.id as ServiceId];
   const others = SERVICES.filter((s) => s.id !== service.id);
+  const canonical = `${SITE_URL}/services/${service.id}`;
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -46,6 +50,33 @@ export default function ServicePage({ params }: { params: { id: string } }) {
     })),
   };
 
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: DESCRIPTIONS[service.id],
+    serviceType: service.title,
+    url: canonical,
+    provider: {
+      "@type": "ProfessionalService",
+      name: "Web Automate",
+      url: SITE_URL,
+      telephone: "+1-815-412-4915",
+      email: "infowebautomate@gmail.com",
+    },
+    areaServed: [
+      { "@type": "City", name: "Frankfort" },
+      { "@type": "City", name: "Chicago" },
+      { "@type": "Country", name: "United States" },
+    ],
+  };
+
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/#services" },
+    { name: service.title, href: `/services/${service.id}` },
+  ];
+
   return (
     <main>
       <section className="border-b border-slate-800 bg-[#0d1526]/50 px-4 py-16 sm:px-6 sm:py-20">
@@ -54,29 +85,40 @@ export default function ServicePage({ params }: { params: { id: string } }) {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
           />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs)) }}
+          />
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Services", href: "/#services" },
+              { name: service.title },
+            ]}
+          />
           <div className="mx-auto mb-12 mt-8 max-w-3xl text-center">
-            <Link href="/" className="text-sm font-medium text-slate-300 underline-offset-4 hover:underline">
-              ← Back to home
-            </Link>
             <p className="mt-4 text-sm font-bold uppercase tracking-[0.2em] text-[#14b8a6]">
               Services
             </p>
             <h1 className="mt-3 text-4xl font-extrabold leading-tight text-white sm:text-5xl">
-              {service.icon} {service.title}
+              {service.title}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-slate-300">{service.tagline}</p>
           </div>
 
           <div className="mx-auto grid max-w-5xl items-start gap-8 lg:grid-cols-[1.5fr_1fr]">
             <div>
-              <h2 id="service-page-heading" className="sr-only">{service.title}</h2>
               {page.intro.map((p) => (
                 <p key={p.slice(0, 24)} className="mb-4 text-base leading-relaxed text-slate-300">
                   {p}
                 </p>
               ))}
 
-              <h3 className="font-display mt-8 text-xl font-extrabold text-white">What&apos;s included</h3>
+              <h2 className="font-display mt-8 text-xl font-extrabold text-white">What&apos;s included</h2>
               <ul className="mt-4 space-y-2.5">
                 {page.includes.map((item) => (
                   <li key={item} className="flex gap-2.5 text-[15px] text-slate-200">
@@ -86,7 +128,7 @@ export default function ServicePage({ params }: { params: { id: string } }) {
                 ))}
               </ul>
 
-              <h3 className="font-display mt-10 text-xl font-extrabold text-white">Common questions</h3>
+              <h2 className="font-display mt-10 text-xl font-extrabold text-white">Common questions</h2>
               <div className="mt-4 space-y-4">
                 {page.faqs.map((f) => (
                   <div key={f.q} className="rounded-2xl border border-white/10 bg-[#0d1526] p-5">
@@ -118,7 +160,7 @@ export default function ServicePage({ params }: { params: { id: string } }) {
 
       <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
         <section className="mx-auto mt-16 max-w-5xl">
-          <h3 className="font-display text-center text-xl font-extrabold text-white">The rest of the system</h3>
+          <h2 className="font-display text-center text-xl font-extrabold text-white">The rest of the system</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {others.map((o) => (
               <Link

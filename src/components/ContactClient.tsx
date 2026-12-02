@@ -1,11 +1,9 @@
 "use client";
 
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import DemoForm from "@/components/DemoForm";
 import { RobotFace } from "@/components/Chatbot";
-import { CONTACT, SERVICES } from "@/lib/services";
+import { CONTACT } from "@/lib/services";
 
 const STEPS = [
   "Tell us about your business",
@@ -58,18 +56,9 @@ function ClockIcon({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
-function ContactInner() {
-  const searchParams = useSearchParams();
-  const serviceParam = searchParams.get("service") || undefined;
-  const preselectedService = serviceParam && SERVICES.some((s) => s.id === serviceParam)
-    ? serviceParam
-    : undefined;
-
+function ContactClient({ preselectedService }: { preselectedService?: string }) {
   return (
     <div>
-      <Link href="/" className="text-sm font-semibold text-slate-400 hover:text-white">
-        ← Back to home
-      </Link>
       <div className="mb-10">
         <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">Contact</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -241,10 +230,4 @@ function ContactInner() {
   );
 }
 
-export default function ContactClient() {
-  return (
-    <Suspense>
-      <ContactInner />
-    </Suspense>
-  );
-}
+export default ContactClient;
