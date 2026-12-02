@@ -4,6 +4,42 @@ import { useState, useRef, useEffect } from "react";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
+// Render the small subset of markdown the assistant uses (**bold**, *italic*,
+// line breaks, "- " bullet lists). Content is HTML-escaped first so nothing
+// from the API can inject markup; user messages stay plain text.
+function escapeHtml(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderInline(s: string) {
+  return escapeHtml(s)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+}
+
+function renderMarkdown(content: string): string {
+  let html = "";
+  let inList = false;
+  for (const line of content.split("\n")) {
+    const bullet = line.match(/^\s*[-*]\s+(.*)$/);
+    if (bullet) {
+      if (!inList) {
+        html += '<ul class="list-disc space-y-1 pl-5">';
+        inList = true;
+      }
+      html += `<li>${renderInline(bullet[1])}</li>`;
+    } else {
+      if (inList) {
+        html += "</ul>";
+        inList = false;
+      }
+      html += `${renderInline(line)}<br />`;
+    }
+  }
+  if (inList) html += "</ul>";
+  return html.replace(/(<br \/>)+$/, "");
+}
+
 export function RobotFace({ className = "h-11 w-11" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} fill="none" aria-hidden="true">
@@ -99,7 +135,11 @@ export default function Chatbot() {
                     : "bg-slate-800 text-slate-100"
                 }`}
               >
-                {m.content}
+                {m.role === "assistant" ? (
+                  <div dangerouslySetInnerHTML={{ __html: renderMarkdown(m.content) }} />
+                ) : (
+                  m.content
+                )}
               </div>
             ))}
             {busy && (
