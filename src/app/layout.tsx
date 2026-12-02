@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Web Automate | Websites That Rank. Systems That Run Themselves.",
   description: DESCRIPTIONS.home,
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/favicon.png", shortcut: "/favicon.ico" },
   alternates: { canonical: SITE_URL },
   openGraph: {
     title: "Web Automate | Websites That Rank. Systems That Run Themselves.",
