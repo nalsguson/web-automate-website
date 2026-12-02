@@ -1,4 +1,3 @@
-import { DESKTOP_IMAGES } from "./portfolio-desktop-images";
 import { EXTRA_DEMOS } from "./portfolio-extra-meta";
 import { SLOT_LABELS, SLOT_NAMES } from "@/components/DemoSites";
 
@@ -28,13 +27,25 @@ export async function loadExtraImages(): Promise<ExtraImages> {
   return { iphone: iphone.EXTRA_IPHONE_IMAGES, desktop: desktop.EXTRA_DESKTOP_IMAGES };
 }
 
+// The 10 desktop screenshots (~2.9 MB of data URIs) load on demand too —
+// only when the visitor switches to Desktop View — so the home page
+// doesn't ship them in its first-load bundle. Callers pass the loaded
+// array to DemoRolodex as `desktopImages`.
+export async function loadDesktopImages(): Promise<string[]> {
+  const { DESKTOP_IMAGES } = await import("./portfolio-desktop-images");
+  return DESKTOP_IMAGES;
+}
+
 export const FIRST_TEN_DEMOS: PortfolioDemo[] = SLOT_NAMES.map((name, i) => ({
   num: i + 1,
   name,
   niche: SLOT_LABELS[i][0].replace(/^\d+ — /, ""),
   theme: SLOT_LABELS[i][1],
   jsx: true,
-  desktopImage: DESKTOP_IMAGES[i],
+  // Desktop screenshot loads on demand (see loadDesktopImages) — null
+  // until the caller fetches it and passes it via DemoRolodex's
+  // `desktopImages` prop.
+  desktopImage: null,
   extraIndex: null,
 }));
 

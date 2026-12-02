@@ -13,14 +13,25 @@ const DESIGN_WIDTH = 360;
 // and an "N of total" counter. The 13 screenshot demos load their images
 // lazily via the `extras` prop (the inner page fetches them on demand);
 // until they arrive their slots show a placeholder with the demo name.
+//
+// Image data is supplied by the parent, never imported here, so the
+// first-load bundle ships no demo-image data:
+// - `iphoneImages`: the 10 hero photos for the JSX iPhone demos
+//   (DemoSites renders a transparent placeholder until they arrive).
+// - `desktopImages`: the 10 desktop screenshots, shown when the visitor
+//   picks Desktop View. Until they arrive the slots show a placeholder.
 export default function DemoRolodex({
   demos,
   view,
   extras,
+  iphoneImages,
+  desktopImages,
 }: {
   demos: PortfolioDemo[];
   view: "iphone" | "desktop";
   extras?: ExtraImages | null;
+  iphoneImages?: string[] | null;
+  desktopImages?: string[] | null;
 }) {
   const [index, setIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -145,7 +156,11 @@ export default function DemoRolodex({
                           transformOrigin: "top left",
                         }}
                       >
-                        <JsxDemo />
+                        <JsxDemo
+                          img={
+                            iphoneImages ? iphoneImages[demo.num - 1] ?? null : null
+                          }
+                        />
                       </div>
                     </div>
                   ) : iphoneSrc ? (
@@ -185,6 +200,7 @@ export default function DemoRolodex({
         >
           {demos.map((demo, i) => {
             const desktopSrc =
+              desktopImages?.[demo.num - 1] ??
               demo.desktopImage ??
               (demo.extraIndex !== null ? extras?.desktop[demo.extraIndex] ?? null : null);
             return (
@@ -217,6 +233,7 @@ export default function DemoRolodex({
                       width={1440}
                       height={900}
                       loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   ) : (

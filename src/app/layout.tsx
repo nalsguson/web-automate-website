@@ -78,8 +78,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Fonts actually used: Manrope (body), Nunito (headings via
+            font-display), Sora (demo labels). Bebas Neue, Fraunces and
+            Playfair Display were requested but never used anywhere, so
+            they were dropped. Nunito stays — it IS the heading font;
+            removing it would visibly change the design. */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&family=Playfair+Display:wght@500;600;700&family=Sora:wght@400;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&family=Sora:wght@400;600;700;800&display=swap"
           rel="stylesheet"
         />
         <script

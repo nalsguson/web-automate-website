@@ -5,6 +5,8 @@ import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import DemoRolodex from "@/components/DemoRolodex";
 import { ALL_23_DEMOS, type ExtraImages } from "@/lib/portfolio-demos";
+import { DEMO_IMAGES } from "@/lib/portfolio-images";
+import { DESKTOP_IMAGES } from "@/lib/portfolio-desktop-images";
 import { EXTRA_IPHONE_IMAGES } from "@/lib/portfolio-extra-images";
 import { EXTRA_DESKTOP_IMAGES } from "@/lib/portfolio-extra-desktop-images";
 import { FREE_DEMO_HREF } from "@/lib/site";
@@ -88,7 +90,14 @@ export default function PortfolioClient({ initialTab }: { initialTab: Tab }) {
         ) : (
           <>
             {(tab === "all" || tab === "iphone") && (
-              <DemoRolodex key={`iphone-${tab}`} demos={ALL_23_DEMOS} view="iphone" extras={extras} />
+              <DemoRolodex
+                key={`iphone-${tab}`}
+                demos={ALL_23_DEMOS}
+                view="iphone"
+                extras={extras}
+                iphoneImages={DEMO_IMAGES}
+                desktopImages={DESKTOP_IMAGES}
+              />
             )}
             {(tab === "all" || tab === "desktop") && (
               <div className={tab === "all" ? "mt-14" : ""}>
@@ -97,7 +106,14 @@ export default function PortfolioClient({ initialTab }: { initialTab: Tab }) {
                     Desktop View
                   </h2>
                 )}
-                <DemoRolodex key={`desktop-${tab}`} demos={ALL_23_DEMOS} view="desktop" extras={extras} />
+                <DemoRolodex
+                  key={`desktop-${tab}`}
+                  demos={ALL_23_DEMOS}
+                  view="desktop"
+                  extras={extras}
+                  iphoneImages={DEMO_IMAGES}
+                  desktopImages={DESKTOP_IMAGES}
+                />
               </div>
             )}
           </>
