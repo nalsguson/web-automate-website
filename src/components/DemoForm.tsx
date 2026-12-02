@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { SERVICES } from "@/lib/services";
 
-export default function DemoForm() {
+export default function DemoForm({ preselectedService }: { preselectedService?: string }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
     business_type: "",
-    services: [] as string[],
+    services: preselectedService ? [preselectedService] : ([] as string[]),
     project_details: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -47,12 +47,28 @@ export default function DemoForm() {
     return (
       <div className="rounded-2xl border border-brand-green/40 bg-brand-green/10 p-8 text-center animate-fade-up">
         <p className="text-4xl">✅</p>
-        <h3 className="mt-3 text-2xl font-bold">You&apos;re in, {form.name.split(" ")[0] || "friend"}! 🎉</h3>
+        <h3 className="mt-3 text-2xl font-bold">Request received</h3>
         <p className="mt-2 text-slate-300">
-          Thanks for requesting a free demo. We&apos;ve received your request and we&apos;ll reach
-          out within 24 hours to discuss your project. A confirmation email is on its way to{" "}
-          <span className="text-white font-semibold">{form.email}</span>.
+          Thanks, {form.name.split(" ")[0] || "friend"} — we&apos;ll reach out
+          within 24 hours to discuss your project.
         </p>
+        <button
+          type="button"
+          onClick={() => {
+            setForm({
+              name: "",
+              email: "",
+              phone: "",
+              business_type: "",
+              services: preselectedService ? [preselectedService] : [],
+              project_details: "",
+            });
+            setStatus("idle");
+          }}
+          className="mt-6 rounded-full border border-slate-600 px-5 py-2.5 text-sm font-bold text-white hover:border-brand-teal"
+        >
+          Send another request
+        </button>
       </div>
     );
   }
@@ -77,7 +93,7 @@ export default function DemoForm() {
         </div>
         <div>
           <label className="mb-1.5 block text-sm font-semibold" htmlFor="demo-business">Business type</label>
-          <input id="demo-business" value={form.business_type} onChange={(e) => setForm({ ...form, business_type: e.target.value })} placeholder="e.g. Plumbing, HVAC, Roofing…" className={inputCls} />
+          <input id="demo-business" value={form.business_type} onChange={(e) => setForm({ ...form, business_type: e.target.value })} placeholder="e.g. Plumbing, HVAC, Roofing..." className={inputCls} />
         </div>
       </div>
 

@@ -155,42 +155,6 @@ function SeoMock() {
   );
 }
 
-function GbpMock() {
-  return (
-    <div className="w-full max-w-[240px] rounded-lg border border-white/10 bg-black/40 p-3">
-      <div className="flex items-center justify-between gap-2">
-        <div className="h-2.5 w-32 rounded bg-white/30" />
-        <span className="text-xs text-amber-400">★★★★★</span>
-      </div>
-      <div className="mt-2 flex items-center justify-between">
-        <p className="text-[11px] text-emerald-300">Open · On Google Maps</p>
-        <svg
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className="h-6 w-6 text-red-400"
-          aria-hidden="true"
-        >
-          <path d="M12 2C8.13 2 5 5.13 5 8.5c0 5.25 7 13 7 13s7-7.75 7-13C19 5.13 15.87 2 12 2zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
-        </svg>
-      </div>
-      <div className="mt-2.5 flex gap-1.5">
-        <span className="rounded-md bg-blue-500/25 px-2 py-1 text-[10px] font-medium text-blue-100">
-          Call
-        </span>
-        <span className="rounded-md bg-white/10 px-2 py-1 text-[10px] font-medium text-slate-200">
-          Directions
-        </span>
-        <span className="rounded-md bg-white/10 px-2 py-1 text-[10px] font-medium text-slate-200">
-          Website
-        </span>
-      </div>
-      <p className="mt-2 text-[11px] font-medium text-emerald-300">
-        Found first in local search
-      </p>
-    </div>
-  );
-}
-
 export default function ServiceMock({ kind }: { kind: ServiceId }) {
   return (
     <div className="flex h-40 flex-col items-center justify-center overflow-hidden rounded-t-2xl bg-gradient-to-br from-[#0a1122] via-[#0d1a33] to-[#071410] p-4">
@@ -199,7 +163,6 @@ export default function ServiceMock({ kind }: { kind: ServiceId }) {
       {kind === "chatbot" && <ChatbotMock />}
       {kind === "voice" && <VoiceMock />}
       {kind === "seo" && <SeoMock />}
-      {kind === "gbp" && <GbpMock />}
     </div>
   );
 }
