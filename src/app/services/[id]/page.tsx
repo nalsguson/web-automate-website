@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICES, SERVICE_PAGES, type ServiceId } from "@/lib/services";
+import { BLOG_POSTS } from "@/lib/blog-posts";
 import { DESCRIPTIONS, SITE_URL, pageMeta } from "@/lib/seo";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/Breadcrumbs";
 import ServiceMock from "@/components/ServiceMock";
@@ -38,6 +39,16 @@ export default function ServicePage({ params }: { params: { id: string } }) {
   if (!service) notFound();
   const page = SERVICE_PAGES[service.id as ServiceId];
   const others = SERVICES.filter((s) => s.id !== service.id);
+  // Silo link: each service page points at its matching blog post, so the
+  // service and blog clusters link to each other instead of sitting apart.
+  const relatedSlug: Record<string, string> = {
+    website: "every-service-you-offer-needs-its-own-page",
+    seo: "why-your-business-isnt-showing-up-on-google",
+    scheduling: "turning-google-searches-into-booked-jobs",
+    chatbot: "turning-google-searches-into-booked-jobs",
+    voice: "turning-google-searches-into-booked-jobs",
+  };
+  const relatedPost = BLOG_POSTS.find((p) => p.slug === relatedSlug[service.id]);
   const canonical = `${SITE_URL}/services/${service.id}`;
 
   const faqJsonLd = {
@@ -137,6 +148,20 @@ export default function ServicePage({ params }: { params: { id: string } }) {
                   </div>
                 ))}
               </div>
+
+              {relatedPost && (
+                <>
+                  <h2 className="font-display mt-10 text-xl font-extrabold text-white">Related reading</h2>
+                  <Link
+                    href={`/blog/${relatedPost.slug}`}
+                    className="card-glow mt-4 block rounded-2xl border border-white/10 bg-[#0d1526] p-5"
+                  >
+                    <p className="font-bold text-white">{relatedPost.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-400">{relatedPost.excerpt}</p>
+                    <p className="mt-2 text-sm font-bold text-teal-300">Read post →</p>
+                  </Link>
+                </>
+              )}
             </div>
 
             <aside className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d1526]">

@@ -6,6 +6,26 @@ import {
 
 // The demo's 3 blog posts, verbatim from the demo's posts table, newest
 // first. Hero images are the demo's exact images, cropped from the user's screenshot of the demo blog page (see blog-images.ts).
+// Inline links inside blog text: [anchor text](/path) — used for silo
+// interlinking (blog posts -> service pages, posts -> each other).
+// Renderers turn the segments into text + <a> elements; the raw marker
+// never reaches the page.
+export type TextSegment = { text: string; href?: string };
+
+export function parseInlineLinks(text: string): TextSegment[] {
+  const segments: TextSegment[] = [];
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) segments.push({ text: text.slice(last, m.index) });
+    segments.push({ text: m[1], href: m[2] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) segments.push({ text: text.slice(last) });
+  return segments.length ? segments : [{ text }];
+}
+
 export type BlogBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -78,7 +98,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "A dedicated page for every service you offer, written around the searches your customers type",
+          "[A dedicated page for every service you offer](/blog/every-service-you-offer-needs-its-own-page), written around the searches your customers type",
           "Your service areas named clearly, so Google connects you to the towns you work in",
           "Fast, mobile-first pages, because the search almost always happens on a phone",
           "Helpful content — like this blog — that answers the questions customers ask before they call",
@@ -87,12 +107,12 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "p",
-        text: "That's exactly how Web Automate builds. Every website comes with on-page SEO maximized from the first line of code, and SEO is also available as a service on its own if your current site needs the work.",
+        text: "That's exactly how Web Automate builds. Every website comes with on-page SEO maximized from the first line of code, and [SEO is also available as a service on its own](/services/seo) if your current site needs the work.",
       },
       { type: "h2", text: "The bottom line" },
       {
         type: "p",
-        text: "Your next customer is searching Google right now — today, this week, tonight at 9:40 with water on the floor. Showing up for that search isn't luck. It's what your website was built to do, or it wasn't. If yours wasn't, that's fixable — and it starts with a free demo.",
+        text: "Your next customer is searching Google right now — today, this week, tonight at 9:40 with water on the floor. Showing up for that search isn't luck. It's what your website was built to do, or it wasn't. If yours wasn't, that's fixable — and it starts with [a free demo](/contact#contact-demo-form).",
       },
     ],
   },
@@ -132,7 +152,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Multiply that by every service you offer and your website stops being a brochure. It becomes a set of doors, each one opening onto a different search your customers are already making.",
+        text: "Multiply that by every service you offer and your website stops being a brochure. It becomes a set of doors, each one opening onto [a different search your customers are already making](/blog/why-your-business-isnt-showing-up-on-google).",
       },
       { type: "h2", text: "The same goes for towns" },
       {
@@ -142,7 +162,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "This is how Web Automate builds every site" },
       {
         type: "p",
-        text: "A page for every service. Your towns named. On-page SEO written into each page as it's built — titles, headings, and content structured the way Google reads them. And when you add a service later, it gets its own page too, so your site keeps growing the same way your business does.",
+        text: "[A page for every service](/services/website). Your towns named. [On-page SEO](/services/seo) written into each page as it's built — titles, headings, and content structured the way Google reads them. And when you add a service later, it gets its own page too, so your site keeps growing the same way your business does.",
       },
       {
         type: "p",
@@ -190,9 +210,9 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "Online scheduling — customers book themselves, day or night, and the owner is notified instantly by email and phone. The job is on the calendar before a competitor even calls back.",
-          "An on-site AI chatbot — answers questions at 2 PM or 2 AM, points visitors to the right service, and books them straight into the scheduling system.",
-          "An AI voice receptionist — when the shop is closed, or you're up on a roof and can't reach the phone, the call still gets answered and the details still get taken. A missed call stops being a lost customer.",
+          "[Online scheduling](/services/scheduling) — customers book themselves, day or night, and the owner is notified instantly by email and phone. The job is on the calendar before a competitor even calls back.",
+          "[An on-site AI chatbot](/services/chatbot) — answers questions at 2 PM or 2 AM, points visitors to the right service, and books them straight into the scheduling system.",
+          "[An AI voice receptionist](/services/voice) — when the shop is closed, or you're up on a roof and can't reach the phone, the call still gets answered and the details still get taken. A missed call stops being a lost customer.",
           "A lead dashboard — every call, form, and booking organized in one place you can check anytime, so no lead depends on a sticky note or a good memory.",
         ],
       },
@@ -204,11 +224,11 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "Put the two halves together" },
       {
         type: "p",
-        text: "SEO gets you found. A fast website with scheduling, a chatbot, and a voice receptionist turns being found into being booked. One without the other leaves money on the table — rankings with no way to capture the job, or great tools nobody ever sees.",
+        text: "[SEO gets you found](/blog/why-your-business-isnt-showing-up-on-google). A fast website with scheduling, a chatbot, and a voice receptionist turns being found into being booked. One without the other leaves money on the table — rankings with no way to capture the job, or great tools nobody ever sees.",
       },
       {
         type: "p",
-        text: "That's the whole idea behind Web Automate: websites that rank on Google, and systems that run themselves once the customer arrives. Request a free demo and we'll show you what both halves look like for your business.",
+        text: "That's the whole idea behind Web Automate: websites that rank on Google, and systems that run themselves once the customer arrives. [Request a free demo](/contact#contact-demo-form) and we'll show you what both halves look like for your business.",
       },
     ],
   },

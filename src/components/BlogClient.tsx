@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BLOG_POSTS, readTimeMinutes, type BlogPost } from "@/lib/blog-posts";
+import RichText from "@/components/RichText";
 
 // Blog cards + reading modal — copied from the demo artifact's BlogPage.
 // NOTE: the hero images here are regenerations, not the demo's exact
@@ -22,13 +23,13 @@ function PostBody({ post }: { post: BlogPost }) {
         if (b.type === "ul") {
           return (
             <p key={i} className="whitespace-pre-wrap text-base leading-relaxed text-slate-300">
-              {b.items.join("\n")}
+              <RichText text={b.items.join("\n")} />
             </p>
           );
         }
         return (
           <p key={i} className="whitespace-pre-wrap text-base leading-relaxed text-slate-300">
-            {b.text}
+            <RichText text={b.text} />
           </p>
         );
       })}

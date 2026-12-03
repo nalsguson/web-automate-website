@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOG_POSTS, readTimeMinutes } from "@/lib/blog-posts";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/Breadcrumbs";
+import RichText from "@/components/RichText";
 import { SITE_URL, pageMeta, trimDescription } from "@/lib/seo";
 import { FREE_DEMO_HREF } from "@/lib/site";
 
@@ -100,14 +101,16 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               return (
                 <ul key={i} className="list-disc space-y-2 pl-5 text-base leading-relaxed text-slate-300">
                   {b.items.map((item) => (
-                    <li key={item.slice(0, 32)}>{item}</li>
+                    <li key={item.slice(0, 32)}>
+                      <RichText text={item} />
+                    </li>
                   ))}
                 </ul>
               );
             }
             return (
               <p key={i} className="whitespace-pre-wrap text-base leading-relaxed text-slate-300">
-                {b.text}
+                <RichText text={b.text} />
               </p>
             );
           })}
