@@ -6,6 +6,10 @@ import { DESCRIPTIONS, OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  other: {
+    "msvalidate.01": "9978854C6845B7B87055664D750FE54C",
+    "p:domain_verify": "0d5baa397bd61075954dd863c73da88b",
+  },
   title: "Web Automate | Websites That Rank. Systems That Run Themselves.",
   description: DESCRIPTIONS.home,
   robots: { index: true, follow: true },
@@ -62,6 +66,12 @@ const jsonLd = {
     { "@type": "City", name: "Chicago" },
     { "@type": "Country", name: "United States" },
   ],
+  sameAs: [
+    "https://www.brownbook.net/business/56482528/web-automate",
+    "https://webautomate9.wordpress.com/",
+    "https://www.tumblr.com/webautomateil",
+    "https://about.me/webautomate",
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+1-815-412-4915",
@@ -76,6 +86,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZKDFEBL08" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7ZKDFEBL08');`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Fonts actually used: Manrope (body), Nunito (headings via

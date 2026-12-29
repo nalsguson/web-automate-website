@@ -1,0 +1,422 @@
+[
+ {
+  "path": ".gitignore",
+  "staged": ".gitignore",
+  "sha256": "3e62fb5ede4cbbaea9e4f199dec1b54236521b90b0dd5d9b57edf5daa9c69d1e",
+  "bytes": 67
+ },
+ {
+  "path": "README.md",
+  "staged": "README.md",
+  "sha256": "93868174462518292d4551cc895498cb55f0738f1c334606a9b64cb561594da0",
+  "bytes": 5279
+ },
+ {
+  "path": "next-env.d.ts",
+  "staged": "next-env.d.ts",
+  "sha256": "9dd9d642cdb87d4d5b3173217e0c45429b3e47a6f5cf5fb0ead6c644ec5fed01",
+  "bytes": 228
+ },
+ {
+  "path": "next.config.js",
+  "staged": "next.config.js",
+  "sha256": "cef9ad168b13feb88751beae43f7833c7a597093d52b6f10ee095b3a15538e66",
+  "bytes": 119
+ },
+ {
+  "path": "package-lock.json",
+  "staged": "package-lock.json",
+  "sha256": "5c6410411a5fe911ba7256cb0d86413db4e02ca867602402d5bc7ccc65218e3d",
+  "bytes": 80727
+ },
+ {
+  "path": "package.json",
+  "staged": "package.json",
+  "sha256": "6a0c7c1a218337e9f792e2acc044f5c7c65357d7e204b5ba52f9867c1f33093f",
+  "bytes": 613
+ },
+ {
+  "path": "postcss.config.js",
+  "staged": "postcss.config.js",
+  "sha256": "fa650b380adfabb151a0b352f7135e107e6352345f899060f1c5c231228f94bf",
+  "bytes": 83
+ },
+ {
+  "path": "public/65f612b5c5d06f581d87e70d9e4dfa73.txt",
+  "staged": "public/65f612b5c5d06f581d87e70d9e4dfa73.txt",
+  "sha256": "ad86082ccd50205826de6baaaed064af511da40acbc65c8973db93d747d22226",
+  "bytes": 32
+ },
+ {
+  "path": "public/webautomate-logo-mark.png",
+  "staged": "public/webautomate-logo-mark.png.b64",
+  "sha256": "0133d408a8aa8d4ac872731dd9cce98013dd5f571647a26ff551b5630bc90e63",
+  "bytes": 3201
+ },
+ {
+  "path": "public/webautomate-logo.png",
+  "staged": "public/webautomate-logo.png.b64",
+  "sha256": "b922f85fc59496ef6f4b713158dab4c91e2f6c7c5ff55a8503929fa8fd5fa81b",
+  "bytes": 29125
+ },
+ {
+  "path": "src/app/api/chat/route.ts",
+  "staged": "src/app/api/chat/route.ts",
+  "sha256": "881ca11bcf3bdbc20c8dbf91792d765461df726f7f6a88459c72711d1ccad059",
+  "bytes": 1734
+ },
+ {
+  "path": "src/app/api/leads/auth/route.ts",
+  "staged": "src/app/api/leads/auth/route.ts",
+  "sha256": "a2dc3e74ddec5029d746930b8d2c8a6f4988dad760b2074b2795491ab166f886",
+  "bytes": 1032
+ },
+ {
+  "path": "src/app/api/leads/manage/route.ts",
+  "staged": "src/app/api/leads/manage/route.ts",
+  "sha256": "d02d67ac5e9ebb5a4f558731f6ea0845f2a7946b3d5b9a2b792718f0b635af19",
+  "bytes": 2261
+ },
+ {
+  "path": "src/app/api/leads/route.ts",
+  "staged": "src/app/api/leads/route.ts",
+  "sha256": "44d2c5af6853f5b03ea526df7960ed9effb8dfb2af487c80183100a03cc888fa",
+  "bytes": 2638
+ },
+ {
+  "path": "src/app/blog/[slug]/page.tsx",
+  "staged": "src/app/blog/[slug]/page.tsx",
+  "sha256": "85f145896d43ebb0fda13de07ea947267b0d4970448d4c9711ec62d95a271c21",
+  "bytes": 5554
+ },
+ {
+  "path": "src/app/blog/page.tsx",
+  "staged": "src/app/blog/page.tsx",
+  "sha256": "04559ddd1df5f597d15bc0bbdb52407ce2aa77d5a506887c8ce413784879893c",
+  "bytes": 2307
+ },
+ {
+  "path": "src/app/blog-images/[slug]/route.ts",
+  "staged": "src/app/blog-images/[slug]/route.ts",
+  "sha256": "ec7fff4abc7bb7a66185d64196aa9573e309dab1f17bce23f63123f5c7c4307a",
+  "bytes": 911
+ },
+ {
+  "path": "src/app/contact/page.tsx",
+  "staged": "src/app/contact/page.tsx",
+  "sha256": "3f18d660c57d01e24a7e2bcff59405f7465a02312be7cb3807a5e831f678cec9",
+  "bytes": 2079
+ },
+ {
+  "path": "src/app/favicon.ico/route.ts",
+  "staged": "src/app/favicon.ico/route.ts",
+  "sha256": "4da13725d92bec37c030b34fc63aa76fdfada24fc09b97c4a8b7fe8e370aa0cc",
+  "bytes": 668
+ },
+ {
+  "path": "src/app/favicon.png/route.ts",
+  "staged": "src/app/favicon.png/route.ts",
+  "sha256": "b448632c3060ac07d67b1242c67a83e8ded01305d38aeeb778ceb3e184775849",
+  "bytes": 815
+ },
+ {
+  "path": "src/app/globals.css",
+  "staged": "src/app/globals.css",
+  "sha256": "2c769c9534562d84689c18dae08a02362a5f728e52b2d5ab76f3bb49c88f8070",
+  "bytes": 4407
+ },
+ {
+  "path": "src/app/industries/page.tsx",
+  "staged": "src/app/industries/page.tsx",
+  "sha256": "6b42f116c90a0a2b181b33627d80dbe04042f0446fe27703c4653510a5a4d44a",
+  "bytes": 2113
+ },
+ {
+  "path": "src/app/layout.tsx",
+  "staged": "src/app/layout.tsx",
+  "sha256": "5c4bc23c288d06d96ea70b755f317b02b489acb534a6bef12ce0a012b0da6d5a",
+  "bytes": 4133
+ },
+ {
+  "path": "src/app/leads/page.tsx",
+  "staged": "src/app/leads/page.tsx",
+  "sha256": "3c6cbf996d61ff658ab795f0e69b4fee5adb7cc0ce9a5d7b28166e00b55d5d4e",
+  "bytes": 357
+ },
+ {
+  "path": "src/app/logo.png/route.ts",
+  "staged": "src/app/logo.png/route.ts",
+  "sha256": "3b3ca22e4cc1c1437f2bbb633c17c1dac98ba7dc3a8c90a57b607b737f29949f",
+  "bytes": 42080
+ },
+ {
+  "path": "src/app/page.tsx",
+  "staged": "src/app/page.tsx",
+  "sha256": "316e2d79f8ef638e68c2b7aad8b22acafe176e42ca5335f42bf9a95c7f2628b3",
+  "bytes": 23577
+ },
+ {
+  "path": "src/app/portfolio/page.tsx",
+  "staged": "src/app/portfolio/page.tsx",
+  "sha256": "e0ca72d92d6fb334981bdc6b07c66a7119749a91eab929db2214e94bc9be03a5",
+  "bytes": 1936
+ },
+ {
+  "path": "src/app/robots.ts",
+  "staged": "src/app/robots.ts",
+  "sha256": "2c2c609dafa1d711573773d77b291d7c512b43f368ed2ca9b8b610f37eb9d739",
+  "bytes": 330
+ },
+ {
+  "path": "src/app/roi-calculator/page.tsx",
+  "staged": "src/app/roi-calculator/page.tsx",
+  "sha256": "d86d6bf9276dce375a769cf30e67f0ae3dfaace5ea658f8fe81de378c9b8ec96",
+  "bytes": 779
+ },
+ {
+  "path": "src/app/service-area/page.tsx",
+  "staged": "src/app/service-area/page.tsx",
+  "sha256": "77ad48b8f8cc19c704bec5e91ff0733e55cfa902639ee822ac4c0019351eb309",
+  "bytes": 7819
+ },
+ {
+  "path": "src/app/services/[id]/page.tsx",
+  "staged": "src/app/services/[id]/page.tsx",
+  "sha256": "612f8095586fe720e51fa05daf3b74f4b2b5ae59dc2bec182028bafd7492e7f3",
+  "bytes": 8372
+ },
+ {
+  "path": "src/app/sitemap.ts",
+  "staged": "src/app/sitemap.ts",
+  "sha256": "707766261d075e933362f79ac7a20f033da47166da3be0e605e7d12087705c74",
+  "bytes": 1363
+ },
+ {
+  "path": "src/components/BlogClient.tsx",
+  "staged": "src/components/BlogClient.tsx",
+  "sha256": "87c5884e27d5d95420767886aebfe390f27d02234db939021ad5b7036e3d7f49",
+  "bytes": 6065
+ },
+ {
+  "path": "src/components/Breadcrumbs.tsx",
+  "staged": "src/components/Breadcrumbs.tsx",
+  "sha256": "9d304be9d511bdfb31c72b82c14f245396241905f94a0ed2eeb2c3f59a370b43",
+  "bytes": 1440
+ },
+ {
+  "path": "src/components/Chatbot.tsx",
+  "staged": "src/components/Chatbot.tsx",
+  "sha256": "801d4327a9696005df9e79934cb240001608124249cb5bce996fc0a228927521",
+  "bytes": 7896
+ },
+ {
+  "path": "src/components/ContactClient.tsx",
+  "staged": "src/components/ContactClient.tsx",
+  "sha256": "a0cf5d15cb40b6da5a3d53fafb7c3e3e50dd59be917cd52af5f9024428826e75",
+  "bytes": 14334
+ },
+ {
+  "path": "src/components/DemoForm.tsx",
+  "staged": "src/components/DemoForm.tsx",
+  "sha256": "df89fe514125a6b56488e4c284373354cec1f269deae9b5984af4aa8cf6794c1",
+  "bytes": 7152
+ },
+ {
+  "path": "src/components/DemoRolodex.tsx",
+  "staged": "src/components/DemoRolodex.tsx",
+  "sha256": "8419429e8446f10da471d19ee78f71b1e05e246fd8b141c1049ca8b403c8f489",
+  "bytes": 11984
+ },
+ {
+  "path": "src/components/DemoSites.tsx",
+  "staged": "src/components/DemoSites.tsx",
+  "sha256": "d76f786b25589e17027b6ce30c553009ed3b78b075943e09788a15004f52af25",
+  "bytes": 21786
+ },
+ {
+  "path": "src/components/Footer.tsx",
+  "staged": "src/components/Footer.tsx",
+  "sha256": "cec6db356bcc22eba4aec553445ce54bfb1d14513e3d8e60d750fde0d474df41",
+  "bytes": 2591
+ },
+ {
+  "path": "src/components/Header.tsx",
+  "staged": "src/components/Header.tsx",
+  "sha256": "492efbe544f7fdf64da08bfb855df3137a60a36bc565b0b3b5583461be0e9c6f",
+  "bytes": 8814
+ },
+ {
+  "path": "src/components/IndustriesClient.tsx",
+  "staged": "src/components/IndustriesClient.tsx",
+  "sha256": "a73327a82b8d7ad24ca68217deb70d95a457d47103f912aea71aa5fa9a39c2d9",
+  "bytes": 19284
+ },
+ {
+  "path": "src/components/LeadsClient.tsx",
+  "staged": "src/components/LeadsClient.tsx",
+  "sha256": "3823ce9fab74089bf3ad834cb2e6fe459de066fe89c1b49d374686fe0398ca62",
+  "bytes": 8584
+ },
+ {
+  "path": "src/components/Portfolio.tsx",
+  "staged": "src/components/Portfolio.tsx",
+  "sha256": "bb7ece56552e1fd85aab45e0b5e5291c1417ad140b8c8c4e37f5f63e2b8e8bb2",
+  "bytes": 3081
+ },
+ {
+  "path": "src/components/PortfolioClient.tsx",
+  "staged": "src/components/PortfolioClient.tsx",
+  "sha256": "233eda925fa2c2e2222c4b88bbf4f2afef046b93bd12ce6260de5abc116b839b",
+  "bytes": 8113
+ },
+ {
+  "path": "src/components/RichText.tsx",
+  "staged": "src/components/RichText.tsx",
+  "sha256": "3de4c78904b57effaff475bf02e6660715db318c10b1129a974d697c70b9dc07",
+  "bytes": 759
+ },
+ {
+  "path": "src/components/RoiCalculatorClient.tsx",
+  "staged": "src/components/RoiCalculatorClient.tsx",
+  "sha256": "5f9736e755d6b18449fa61d25a191e6fbdea15bdb572e1e488434beaf78538e6",
+  "bytes": 7479
+ },
+ {
+  "path": "src/components/SampleDashboard.tsx",
+  "staged": "src/components/SampleDashboard.tsx",
+  "sha256": "79c6a70e31eab644469810076709a2d573b44f3be0bd8f57f22f82fee859414d",
+  "bytes": 12320
+ },
+ {
+  "path": "src/components/ServiceMock.tsx",
+  "staged": "src/components/ServiceMock.tsx",
+  "sha256": "44fe9e540b2fb626cd63d8b01680601066121fa96eb5d2e1caef1bca41ddec21",
+  "bytes": 5935
+ },
+ {
+  "path": "src/components/SiteChrome.tsx",
+  "staged": "src/components/SiteChrome.tsx",
+  "sha256": "e4c189ed1135ece6a88937ddf479d018367f449deb31c9db2dea1a81f14b8f6d",
+  "bytes": 625
+ },
+ {
+  "path": "src/lib/blog-images.ts",
+  "staged": "src/lib/blog-images.ts",
+  "sha256": "84745498997c7d7ca060e1912c76579bcd1206b2568dd2fa6eb6e5728d2e31b7",
+  "bytes": 187059
+ },
+ {
+  "path": "src/lib/blog-posts.ts",
+  "staged": "src/lib/blog-posts.ts",
+  "sha256": "2f5dca8b14377ca069059743e85c857cc83cda967492d24c306b5aae2d7e6c80",
+  "bytes": 14915
+ },
+ {
+  "path": "src/lib/client-images.ts",
+  "staged": "src/lib/client-images.ts",
+  "sha256": "38990a1c753f131fbd0493fc91d83782ed8184a2ff079dea5aa35fa3c8fa4bd2",
+  "bytes": 162780
+ },
+ {
+  "path": "src/lib/email.ts",
+  "staged": "src/lib/email.ts",
+  "sha256": "3106c1781019ab73033d1af2f01f60e1042e101f5a602da563626995c9d6aed3",
+  "bytes": 7483
+ },
+ {
+  "path": "src/lib/favicon.ts",
+  "staged": "src/lib/favicon.ts",
+  "sha256": "a0139d73140adf73d1b746add6559844c13976e20f8246bb9f35cfd8ecd2b4ad",
+  "bytes": 56269
+ },
+ {
+  "path": "src/lib/logo.ts",
+  "staged": "src/lib/logo.ts",
+  "sha256": "65755fca31652f27b80716344aed858bcd16dcf9c8f6c171df0e3921b71a6196",
+  "bytes": 39298
+ },
+ {
+  "path": "src/lib/portfolio-demo-css.ts",
+  "staged": "src/lib/portfolio-demo-css.ts",
+  "sha256": "f1262ed262be5cb404d951d1558d97fc91a268f898461c812207a5c60a5de240",
+  "bytes": 58821
+ },
+ {
+  "path": "src/lib/portfolio-demos.ts",
+  "staged": "src/lib/portfolio-demos.ts",
+  "sha256": "a47a68f298a1043b33faaa8dbfa65804f4b1bb219fcfbdbb04e35ec853f45e9a",
+  "bytes": 2525
+ },
+ {
+  "path": "src/lib/portfolio-desktop-images.ts",
+  "staged": "src/lib/portfolio-desktop-images.ts",
+  "sha256": "2c2843321125bab86e57a024b4560062e5347d93d9d5c01e5558a4d47e52404d",
+  "bytes": 2916104
+ },
+ {
+  "path": "src/lib/portfolio-extra-desktop-images.ts",
+  "staged": "src/lib/portfolio-extra-desktop-images.ts",
+  "sha256": "c5c90a9dad989096939e0b4f7911ed5d103cca05817fa99d886b15abacaa0378",
+  "bytes": 2572824
+ },
+ {
+  "path": "src/lib/portfolio-extra-images.ts",
+  "staged": "src/lib/portfolio-extra-images.ts",
+  "sha256": "062e735408759a7b04181d894df287b86a5298535cf35fc243ba79d79adac354",
+  "bytes": 2351815
+ },
+ {
+  "path": "src/lib/portfolio-extra-meta.ts",
+  "staged": "src/lib/portfolio-extra-meta.ts",
+  "sha256": "666d0ffa3ff217f0686c2d89964d9aeb1193265599f36aab3941e7ee7643aa74",
+  "bytes": 1642
+ },
+ {
+  "path": "src/lib/portfolio-images.ts",
+  "staged": "src/lib/portfolio-images.ts",
+  "sha256": "10197028e084b23eb3d3a026fd0884c229f3faf49bedf437d35a06205de17c68",
+  "bytes": 760046
+ },
+ {
+  "path": "src/lib/seo.ts",
+  "staged": "src/lib/seo.ts",
+  "sha256": "6df929cfbcfa2748370b57924fc6784a71b9b3f30b8dcd2c95bbf3e011da11ed",
+  "bytes": 3623
+ },
+ {
+  "path": "src/lib/services.ts",
+  "staged": "src/lib/services.ts",
+  "sha256": "9e59f9f53bb2b7af545d835e76a50b802c1d3cb66fe9b32c23d7260896dedad6",
+  "bytes": 14587
+ },
+ {
+  "path": "src/lib/site.ts",
+  "staged": "src/lib/site.ts",
+  "sha256": "94e314698eb26330be80ae288365d3c9782b622fcf1314b8548adb517abbc233",
+  "bytes": 1230
+ },
+ {
+  "path": "src/lib/supabase.ts",
+  "staged": "src/lib/supabase.ts",
+  "sha256": "50fbe478967db102956219555aea0702c657456f863aebc112961a5dc90e2f22",
+  "bytes": 991
+ },
+ {
+  "path": "supabase.sql",
+  "staged": "supabase.sql",
+  "sha256": "365577bfdd13bc8fee8db8b029e88f51576aeac21b1ff2e79016f051b105c5f0",
+  "bytes": 1033
+ },
+ {
+  "path": "tailwind.config.ts",
+  "staged": "tailwind.config.ts",
+  "sha256": "148d81d38faf9c67d17db33db033b8e86c32d7cb00fe1b6b5ffa88e4e0bde2eb",
+  "bytes": 882
+ },
+ {
+  "path": "tsconfig.json",
+  "staged": "tsconfig.json",
+  "sha256": "fe632be8789f0cd25e929079e5d893724cf3601e06b868ee9c36a27fc3559654",
+  "bytes": 448
+ }
+]
